@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Quote, ArrowLeft, ArrowRight } from "lucide-react";
+import ScrollReveal from "@/components/common/ScrollReveal";
 import { testimonialsData } from "@/data/homeData";
 
 const CHAMFER_CLIP =
@@ -44,7 +45,7 @@ export default function Testimonials() {
           onMouseLeave={() => setIsPaused(false)}
           className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8"
         >
-          <div className="lg:col-span-5">
+          <ScrollReveal direction="left" distance={56} className="lg:col-span-5">
             <p className="text-xs font-bold tracking-[0.16em] text-brand-red uppercase">
               Testimonials
             </p>
@@ -100,19 +101,28 @@ export default function Testimonials() {
                 />
               ))}
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="relative flex min-h-[340px] items-center justify-center py-4 sm:min-h-[330px] lg:col-span-7 lg:pr-12">
+          <ScrollReveal
+            direction="right"
+            distance={60}
+            delay={0.12}
+            className="relative flex min-h-[340px] items-center justify-center py-4 sm:min-h-[330px] lg:col-span-7 lg:pr-12"
+          >
             <div className="relative h-[300px] w-full max-w-[560px] sm:h-[290px]">
               {testimonialsData.map((item, idx) => {
                 const offset = (idx - activeIndex + total) % total;
                 const isFront = offset === 0;
                 const isVisibleInStack = offset <= 2;
 
-                const xOffset = offset === 0 ? 0 : offset === 1 ? 26 : offset === 2 ? 50 : 60;
-                const yOffset = offset === 0 ? 0 : offset === 1 ? 10 : offset === 2 ? 20 : 26;
-                const rotateDeg = offset === 0 ? 0 : offset === 1 ? 3.5 : offset === 2 ? 7 : 9;
-                const scaleVal = offset === 0 ? 1 : offset === 1 ? 0.96 : offset === 2 ? 0.92 : 0.88;
+                const xOffset =
+                  offset === 0 ? 0 : offset === 1 ? 26 : offset === 2 ? 50 : 60;
+                const yOffset =
+                  offset === 0 ? 0 : offset === 1 ? 10 : offset === 2 ? 20 : 26;
+                const rotateDeg =
+                  offset === 0 ? 0 : offset === 1 ? 3.5 : offset === 2 ? 7 : 9;
+                const scaleVal =
+                  offset === 0 ? 1 : offset === 1 ? 0.96 : offset === 2 ? 0.92 : 0.88;
                 const zIdx = total - offset;
 
                 const cardSurface =
@@ -141,7 +151,13 @@ export default function Testimonials() {
                       y: yOffset,
                       rotate: rotateDeg,
                       scale: scaleVal,
-                      opacity: isVisibleInStack ? (isFront ? 1 : offset === 1 ? 0.96 : 0.9) : 0,
+                      opacity: isVisibleInStack
+                        ? isFront
+                          ? 1
+                          : offset === 1
+                          ? 0.96
+                          : 0.9
+                        : 0,
                       zIndex: zIdx,
                     }}
                     transition={{
@@ -205,27 +221,29 @@ export default function Testimonials() {
                 );
               })}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-xl bg-brand-charcoal p-8 text-white shadow-md sm:flex-row sm:items-center sm:p-10 lg:mt-20">
-          <div>
-            <h3 className="text-2xl font-bold">
-              Need Custom Corrugated Boxes or Bulk Tapes?
-            </h3>
-            <p className="mt-2 text-sm text-neutral-300">
-              Share your dimensions and quantity for quick sampling and
-              competitive B2B pricing from our Pune plant.
-            </p>
+        <ScrollReveal direction="up" distance={44} delay={0.08}>
+          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-xl bg-brand-charcoal p-8 text-white shadow-md sm:flex-row sm:items-center sm:p-10 lg:mt-20">
+            <div>
+              <h3 className="text-2xl font-bold">
+                Need Custom Corrugated Boxes or Bulk Tapes?
+              </h3>
+              <p className="mt-2 text-sm text-neutral-300">
+                Share your dimensions and quantity for quick sampling and
+                competitive B2B pricing from our Pune plant.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex shrink-0 items-center gap-2 rounded-md bg-brand-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-red-dark"
+            >
+              Request a Quote
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-brand-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-red-dark"
-          >
-            Request a Quote
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

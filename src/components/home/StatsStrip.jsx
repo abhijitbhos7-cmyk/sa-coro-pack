@@ -75,7 +75,7 @@ export default function StatsStrip() {
           observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
 
     observer.observe(element);
@@ -87,9 +87,12 @@ export default function StatsStrip() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative z-20 -mt-16">
+    <section
+      ref={sectionRef}
+      className="border-b border-neutral-200/80 bg-white pt-8 pb-6 sm:pt-10 sm:pb-8"
+    >
       <div className="w-full px-4 sm:px-6 lg:px-10">
-        <div className="rounded-lg border border-neutral-200/80 bg-white shadow-[0_12px_35px_rgba(0,0,0,0.12)]">
+        <div className="rounded-xl border border-neutral-200/90 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.06)]">
           <div className="grid grid-cols-2 divide-y divide-neutral-200 md:grid-cols-4 md:divide-x md:divide-y-0">
             {statsData.map((stat) => (
               <AnimatedStat

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
 import {
   ArrowRight,
   Award,
@@ -10,18 +9,26 @@ import {
   PenTool,
   Truck,
 } from "lucide-react";
+import ScrollReveal from "@/components/common/ScrollReveal";
 import { aboutPageData } from "@/data/homeData";
 
 const stepIcons = [ClipboardList, PenTool, Factory, Truck];
+
+const cardDirections = [
+  { direction: "left", delay: 0.05 },
+  { direction: "up", delay: 0.12 },
+  { direction: "up", delay: 0.22 },
+  { direction: "right", delay: 0.08 },
+];
 
 export default function ProcessStrip() {
   const steps = aboutPageData.workProcess || [];
 
   return (
-    <section className="border-b border-neutral-200 bg-white py-16 lg:py-20">
+    <section className="overflow-x-clip border-b border-neutral-200 bg-white py-16 lg:py-20">
       <div className="w-full px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+          <ScrollReveal direction="left" distance={56} className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.16em] text-brand-red uppercase">
               How We Work
             </p>
@@ -32,21 +39,23 @@ export default function ProcessStrip() {
               Every order runs through standardized board engineering, rapid
               sampling, and in-house ECT &amp; burst strength testing.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="inline-flex w-fit items-center gap-3 rounded-xl border border-neutral-200 bg-brand-gray px-4 py-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-red text-white shadow-xs">
-              <Award className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-xs font-extrabold tracking-wider text-brand-charcoal uppercase">
-                ISO 9001:2015 Certified
-              </p>
-              <p className="text-xs text-neutral-600">
-                ECT, Burst &amp; Moisture QA Verified
-              </p>
+          <ScrollReveal direction="right" distance={48} delay={0.12}>
+            <div className="inline-flex w-fit items-center gap-3 rounded-xl border border-neutral-200 bg-brand-gray px-4 py-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-red text-white shadow-xs">
+                <Award className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-xs font-extrabold tracking-wider text-brand-charcoal uppercase">
+                  ISO 9001:2015 Certified
+                </p>
+                <p className="text-xs text-neutral-600">
+                  ECT, Burst &amp; Moisture QA Verified
+                </p>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         <div className="relative mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-7">
@@ -58,40 +67,50 @@ export default function ProcessStrip() {
           {steps.map((item, idx) => {
             const Icon = stepIcons[idx] || Factory;
             const stepNum = String(idx + 1).padStart(2, "0");
+            const motionConfig = cardDirections[idx] || {
+              direction: "up",
+              delay: idx * 0.08,
+            };
 
             return (
-              <motion.div
+              <ScrollReveal
                 key={item.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="group relative flex flex-col rounded-2xl border border-neutral-200/90 bg-brand-gray p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/40 hover:bg-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)] lg:p-7"
+                direction={motionConfig.direction}
+                distance={56}
+                delay={motionConfig.delay}
+                className="flex"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-brand-red shadow-xs ring-1 ring-neutral-200/80 transition-colors duration-300 group-hover:bg-brand-red group-hover:text-white group-hover:ring-brand-red">
-                    <Icon className="h-5 w-5" />
+                <div className="group relative flex w-full flex-col rounded-2xl border border-neutral-200/90 bg-brand-gray p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/40 hover:bg-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)] lg:p-7">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-brand-red shadow-xs ring-1 ring-neutral-200/80 transition-colors duration-300 group-hover:bg-brand-red group-hover:text-white group-hover:ring-brand-red">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-xs font-extrabold tracking-[0.14em] text-neutral-400 uppercase transition-colors group-hover:text-brand-red">
+                      {stepNum}
+                    </span>
                   </div>
-                  <span className="text-xs font-extrabold tracking-[0.14em] text-neutral-400 uppercase transition-colors group-hover:text-brand-red">
-                    {stepNum}
-                  </span>
+
+                  <h3 className="mt-5 text-lg font-bold text-brand-charcoal transition-colors group-hover:text-brand-red">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-neutral-600">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-5 h-0.5 w-10 rounded-full bg-neutral-300 transition-all duration-300 group-hover:w-16 group-hover:bg-brand-red" />
                 </div>
-
-                <h3 className="mt-5 text-lg font-bold text-brand-charcoal transition-colors group-hover:text-brand-red">
-                  {item.title}
-                </h3>
-
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-neutral-600">
-                  {item.description}
-                </p>
-
-                <div className="mt-5 h-0.5 w-10 rounded-full bg-neutral-300 transition-all duration-300 group-hover:w-16 group-hover:bg-brand-red" />
-              </motion.div>
+              </ScrollReveal>
             );
           })}
         </div>
 
-        <div className="mt-8 flex justify-start sm:justify-end">
+        <ScrollReveal
+          direction="right"
+          distance={40}
+          delay={0.18}
+          className="mt-8 flex justify-start sm:justify-end"
+        >
           <Link
             href="/about"
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-red transition hover:text-brand-red-dark"
@@ -99,7 +118,7 @@ export default function ProcessStrip() {
             Learn More About Our Pune Plant &amp; Quality Standards
             <ArrowRight className="h-4 w-4" />
           </Link>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -8,14 +8,20 @@ import Testimonials from "@/components/home/Testimonials";
 
 export default function HomePage() {
   return (
-    <>
+    <div className="relative">
       <HeroSection />
-      <StatsStrip />
-      <FeaturesGrid />
-      <ProductCategories />
-      <IndustriesSection />
-      <ProcessStrip />
-      <Testimonials />
-    </>
+
+      <div
+        id="home-content"
+        className="relative z-10 bg-white shadow-[0_-24px_60px_rgba(0,0,0,0.35)]"
+      >
+        <StatsStrip />
+        <FeaturesGrid />
+        <ProductCategories />
+        <IndustriesSection />
+        <ProcessStrip />
+        <Testimonials />
+      </div>
+    </div>
   );
 }
