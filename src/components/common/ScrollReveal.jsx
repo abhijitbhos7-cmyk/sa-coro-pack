@@ -2,17 +2,17 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-const EASE_OUT = [0.16, 1, 0.3, 1];
+const EASE_OUT = [0.22, 1, 0.36, 1];
 
 export default function ScrollReveal({
   children,
   direction = "up",
-  distance = 60,
+  distance = 44,
   delay = 0,
-  duration = 1.05,
+  duration = 0.58,
   once = true,
-  amount = 0.2,
-  margin = "0px 0px -120px 0px",
+  amount = 0.06,
+  margin = "0px 0px -30px 0px",
   className = "",
 }) {
   const prefersReducedMotion = useReducedMotion();
@@ -29,14 +29,14 @@ export default function ScrollReveal({
     none: { x: 0, y: 0 },
   }[direction] || { x: 0, y: distance };
 
-  const effectiveDelay = delay * 1.6 + 0.08;
+  const clampedDelay = Math.min(delay, 0.24);
 
   return (
     <motion.div
       initial={{ opacity: 0, x: offset.x, y: offset.y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once, amount, margin }}
-      transition={{ duration, delay: effectiveDelay, ease: EASE_OUT }}
+      transition={{ duration, delay: clampedDelay, ease: EASE_OUT }}
       className={className}
     >
       {children}
