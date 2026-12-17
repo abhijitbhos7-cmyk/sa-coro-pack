@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   ClipboardList,
   Factory,
   PenTool,
@@ -27,34 +26,24 @@ export default function ProcessStrip() {
   return (
     <section className="overflow-x-clip border-b border-neutral-200 bg-white py-12 sm:py-16 lg:py-20">
       <div className="w-full site-px">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <ScrollReveal direction="left" distance={56} className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.16em] text-brand-red uppercase">
               How We Work
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
-              From Spec Sheet to On-Time Plant Dispatch
+              From Spec Sheet to Plant Dispatch
             </h2>
-            <p className="mt-3 text-sm text-neutral-600 sm:text-base">
-              Every order runs through standardized board engineering, rapid
-              sampling, and in-house ECT &amp; burst strength testing.
-            </p>
           </ScrollReveal>
 
-          <ScrollReveal direction="right" distance={48} delay={0.12}>
-            <div className="inline-flex w-full items-center gap-3 rounded-xl border border-neutral-200 bg-brand-gray px-4 py-3 sm:w-fit">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-red text-white shadow-xs">
-                <Award className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold tracking-wider text-brand-charcoal uppercase">
-                  ISO 9001:2015 Certified
-                </p>
-                <p className="text-xs text-neutral-600">
-                  ECT, Burst &amp; Moisture QA Verified
-                </p>
-              </div>
-            </div>
+          <ScrollReveal direction="right" distance={40} delay={0.1}>
+            <Link
+              href="/about"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-red transition hover:text-brand-red-dark"
+            >
+              Our Quality Standards
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </ScrollReveal>
         </div>
 
@@ -94,7 +83,7 @@ export default function ProcessStrip() {
                     {item.title}
                   </h3>
 
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-neutral-600">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">
                     {item.description}
                   </p>
 
@@ -104,21 +93,6 @@ export default function ProcessStrip() {
             );
           })}
         </div>
-
-        <ScrollReveal
-          direction="right"
-          distance={40}
-          delay={0.18}
-          className="mt-8 flex justify-start sm:justify-end"
-        >
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-red transition hover:text-brand-red-dark"
-          >
-            Learn More About Our Pune Plant &amp; Quality Standards
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </ScrollReveal>
       </div>
     </section>
   );

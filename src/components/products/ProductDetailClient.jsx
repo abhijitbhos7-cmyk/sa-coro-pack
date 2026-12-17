@@ -6,7 +6,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
-  Award,
   CheckCircle2,
   ChevronRight,
   Clock,
@@ -24,21 +23,9 @@ import { siteConfig } from "@/data/siteConfig";
 const EASE_SMOOTH = [0.22, 1, 0.36, 1];
 
 const ASSURANCE_ITEMS = [
-  {
-    icon: ShieldCheck,
-    title: "ISO 9001:2015 QA",
-    subtitle: "ECT, burst & moisture verified",
-  },
-  {
-    icon: Layers,
-    title: "Custom Engineered",
-    subtitle: "Dimensions, ply & brand print",
-  },
-  {
-    icon: Truck,
-    title: "Pune Plant Dispatch",
-    subtitle: "Reliable B2B bulk lead times",
-  },
+  { icon: ShieldCheck, title: "ISO 9001:2015 QA" },
+  { icon: Layers, title: "Custom Sizing & Print" },
+  { icon: Truck, title: "Pune Plant Dispatch" },
 ];
 
 function getWhatsAppDigits() {
@@ -98,7 +85,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
   return (
     <div className="bg-white">
       <section className="border-b border-white/10 bg-[#14171a] text-white">
-        <div className="w-full site-px py-4 sm:py-6 lg:py-7">
+        <div className="w-full site-px py-4 sm:py-5">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
             <nav
               aria-label="Breadcrumb"
@@ -168,33 +155,24 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   />
                 </div>
 
-                <span className="absolute top-3 left-3 rounded-md border border-white/15 bg-[#14171a]/80 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md sm:top-4 sm:left-4 sm:px-3 sm:text-xs">
-                  {product.category}
-                </span>
-
                 <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-[#14171a]/80 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md transition group-hover:border-brand-red group-hover:bg-brand-red sm:right-4 sm:bottom-4 sm:px-3 sm:text-xs">
                   <Maximize2 className="h-3.5 w-3.5" />
-                  Inspect Finish
+                  Inspect
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-3 sm:gap-3">
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
                 {ASSURANCE_ITEMS.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.title}
-                      className="flex items-center gap-3 rounded-xl border border-neutral-200/90 bg-[#f8f8f9] p-3.5 sm:block sm:p-4"
+                      className="flex items-center gap-2.5 rounded-lg border border-neutral-200/90 bg-[#f8f8f9] px-3.5 py-3"
                     >
                       <Icon className="h-4 w-4 shrink-0 text-brand-red" />
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-brand-charcoal sm:mt-2.5">
-                          {item.title}
-                        </p>
-                        <p className="mt-0.5 text-[11px] leading-snug text-neutral-500">
-                          {item.subtitle}
-                        </p>
-                      </div>
+                      <p className="text-xs font-bold text-brand-charcoal">
+                        {item.title}
+                      </p>
                     </div>
                   );
                 })}
@@ -226,7 +204,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   href="#product-quote"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-red px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-red-dark sm:w-auto"
                 >
-                  Request Custom Quote
+                  Request Quote
                   <ArrowRight className="h-4 w-4" />
                 </a>
 
@@ -237,7 +215,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold text-brand-charcoal transition hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 sm:w-auto"
                 >
                   <MessageCircle className="h-4 w-4 text-emerald-600" />
-                  WhatsApp Inquiry
+                  WhatsApp
                 </a>
 
                 <a
@@ -254,7 +232,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   <h2 className="text-xs font-bold tracking-[0.18em] text-brand-charcoal uppercase">
                     Key Features
                   </h2>
-                  <ul className="mt-3.5 grid gap-2.5 sm:mt-4 sm:grid-cols-2 sm:gap-3">
+                  <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-2 sm:gap-3">
                     {features.map((feat) => (
                       <li
                         key={feat}
@@ -269,15 +247,10 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               )}
 
               {specsEntries.length > 0 && (
-                <div className="mt-8 sm:mt-9">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-xs font-bold tracking-[0.18em] text-brand-charcoal uppercase">
-                      Technical Specifications
-                    </h2>
-                    <span className="text-[11px] font-semibold text-neutral-500">
-                      Customizable on Request
-                    </span>
-                  </div>
+                <div className="mt-8">
+                  <h2 className="text-xs font-bold tracking-[0.18em] text-brand-charcoal uppercase">
+                    Technical Specifications
+                  </h2>
 
                   <div className="mt-3.5 overflow-hidden rounded-xl border border-neutral-200">
                     <table className="w-full table-fixed text-left text-sm">
@@ -307,7 +280,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
 
       <section
         id="product-quote"
-        className="scroll-mt-28 border-y border-neutral-200 bg-[#f7f7f8] py-10 sm:py-14 lg:py-20"
+        className="scroll-mt-28 border-y border-neutral-200 bg-[#f7f7f8] py-10 sm:py-14 lg:py-16"
       >
         <div className="w-full site-px">
           <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12">
@@ -315,69 +288,32 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               <div>
                 <div className="inline-flex items-center gap-2 border-l-2 border-red-500 pl-3">
                   <span className="text-[11px] font-bold tracking-[0.18em] text-red-400 uppercase">
-                    Direct Plant Quotation
+                    Direct Plant Quote
                   </span>
                 </div>
 
                 <h2 className="mt-4 text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl lg:text-3xl">
-                  Request Pricing &amp; Samples for {product.name}
+                  Pricing &amp; Samples for {product.name}
                 </h2>
 
                 <p className="mt-3 text-sm leading-relaxed text-neutral-300">
-                  Tell us your required box dimensions, ply/thickness, printing
-                  preference, and order volume for a fast, plant-direct B2B
-                  quotation from Pune.
+                  Share your box dimensions, ply grade, and order quantity for a
+                  plant-direct quotation from Pune.
                 </p>
-
-                <div className="mt-6 space-y-3 border-t border-white/10 pt-5 sm:mt-7 sm:pt-6">
-                  <p className="text-[11px] font-bold tracking-[0.16em] text-neutral-400 uppercase">
-                    What Helps Us Quote Faster
-                  </p>
-                  <ul className="space-y-2.5 text-sm text-neutral-200">
-                    <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-                      <span>Internal or external dimensions (L × W × H)</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-                      <span>Product weight load &amp; stacking conditions</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-                      <span>Order quantity &amp; recurring monthly schedule</span>
-                    </li>
-                  </ul>
-                </div>
               </div>
 
-              <div className="mt-7 space-y-3 border-t border-white/10 pt-5 sm:mt-8 sm:pt-6">
-                <div className="flex items-center gap-3 text-sm">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-red text-white">
-                    <Award className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-bold text-white">
-                      ISO 9001:2015 Certified Facility
-                    </p>
-                    <p className="text-xs text-neutral-400">
-                      Uruli Devachi, Pune · Est. 2005
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-neutral-300">
-                  <a
-                    href={officePhoneHref}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.06] px-3 py-2 font-semibold text-white transition hover:border-brand-red hover:bg-brand-red"
-                  >
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-red-400" />
-                    <span className="tabular-nums">{officePhone}</span>
-                  </a>
-                  <span className="inline-flex items-start gap-1.5 text-neutral-400">
-                    <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-400" />
-                    <span>{hours}</span>
-                  </span>
-                </div>
+              <div className="mt-7 space-y-3 border-t border-white/10 pt-5 text-xs text-neutral-300">
+                <a
+                  href={officePhoneHref}
+                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-sm font-semibold text-white transition hover:border-brand-red hover:bg-brand-red"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-red-400" />
+                  <span className="tabular-nums">{officePhone}</span>
+                </a>
+                <p className="flex items-start gap-2 text-neutral-400">
+                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-400" />
+                  <span>{hours}</span>
+                </p>
               </div>
             </div>
 
@@ -389,17 +325,12 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
       </section>
 
       {relatedProducts.length > 0 && (
-        <section className="bg-white py-10 sm:py-14 lg:py-20">
+        <section className="bg-white py-10 sm:py-14 lg:py-16">
           <div className="w-full site-px">
             <div className="mb-7 flex flex-col justify-between gap-3 border-b border-neutral-200 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
-              <div>
-                <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
-                  Continue Exploring
-                </p>
-                <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-                  Related Packaging Solutions
-                </h2>
-              </div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
+                Related Products
+              </h2>
 
               <Link
                 href={`/products?category=${encodeURIComponent(

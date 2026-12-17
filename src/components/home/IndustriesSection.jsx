@@ -78,6 +78,12 @@ export default function IndustriesSection() {
   const totalNumber = String(total).padStart(2, "0");
   const ActiveIcon = getIndustryIcon(activeIndustry.title);
 
+  const hasTags =
+    Array.isArray(activeIndustry.tags) && activeIndustry.tags.length > 0;
+  const hasHighlights =
+    Array.isArray(activeIndustry.highlights) &&
+    activeIndustry.highlights.length > 0;
+
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   };
@@ -96,17 +102,13 @@ export default function IndustriesSection() {
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
             Industries We Serve
           </h2>
-          <p className="mt-3 text-sm text-neutral-600 sm:text-base">
-            Purpose-built packaging solutions engineered for demanding supply
-            chains.
-          </p>
         </ScrollReveal>
 
         <ScrollReveal direction="right" distance={48} delay={0.1}>
           <div
             role="tablist"
             aria-label="Industries We Serve"
-            className="no-scrollbar -mx-1 mt-7 flex items-center gap-2 overflow-x-auto px-1 pb-2 sm:mt-8 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:pb-0 lg:mt-10 lg:gap-3"
+            className="no-scrollbar -mx-1 mt-6 flex items-center gap-2 overflow-x-auto px-1 pb-2 sm:mt-8 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:pb-0 lg:gap-3"
           >
             {industriesData.map((industry, idx) => {
               const isActive = idx === activeIndex;
@@ -161,7 +163,7 @@ export default function IndustriesSection() {
         <ScrollReveal direction="up" distance={48} delay={0.14}>
           <div className="mt-5 overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-[0_14px_40px_rgba(0,0,0,0.06)] sm:mt-6 lg:mt-8">
             <div className="grid lg:grid-cols-12">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-charcoal lg:col-span-6 lg:aspect-auto lg:min-h-[430px] xl:col-span-7">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-charcoal lg:col-span-6 lg:aspect-auto lg:min-h-[380px] xl:col-span-7">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeIndustry.title}
@@ -185,7 +187,7 @@ export default function IndustriesSection() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-10 xl:col-span-5 xl:p-12">
+              <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-10 xl:col-span-5 xl:p-11">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeIndustry.title}
@@ -194,49 +196,38 @@ export default function IndustriesSection() {
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.3, ease: "easeOut" }}
                   >
-                    <div className="flex items-center gap-2.5">
-                      <span className="h-0.5 w-6 bg-brand-red" />
-                      <p className="text-xs font-bold tracking-[0.16em] text-brand-red uppercase">
-                        {activeNumber} / Sector Expertise
-                      </p>
-                    </div>
-
-                    <h3 className="mt-3 text-xl font-extrabold tracking-tight text-brand-charcoal sm:text-2xl lg:text-3xl">
+                    <h3 className="text-xl font-extrabold tracking-tight text-brand-charcoal sm:text-2xl lg:text-3xl">
                       {activeIndustry.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:mt-4 sm:text-base sm:leading-relaxed">
+                    <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:mt-4 sm:text-base">
                       {activeIndustry.description}
                     </p>
 
-                    {Array.isArray(activeIndustry.highlights) &&
-                      activeIndustry.highlights.length > 0 && (
-                        <ul className="mt-5 space-y-2.5 border-t border-neutral-100 pt-5 sm:mt-6">
-                          {activeIndustry.highlights.map((point) => (
-                            <li
-                              key={point}
-                              className="flex items-start gap-2.5 text-xs font-medium text-neutral-700 sm:text-sm"
-                            >
-                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                    {Array.isArray(activeIndustry.tags) &&
-                      activeIndustry.tags.length > 0 && (
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {activeIndustry.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-md border border-neutral-200 bg-brand-gray px-3 py-1 text-xs font-semibold text-neutral-700"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                    {hasTags ? (
+                      <div className="mt-5 flex flex-wrap gap-2 border-t border-neutral-100 pt-5">
+                        {activeIndustry.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md border border-neutral-200 bg-brand-gray px-3 py-1.5 text-xs font-semibold text-neutral-700"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    ) : hasHighlights ? (
+                      <ul className="mt-5 space-y-2 border-t border-neutral-100 pt-5">
+                        {activeIndustry.highlights.slice(0, 3).map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-2.5 text-xs font-medium text-neutral-700 sm:text-sm"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </motion.div>
                 </AnimatePresence>
 

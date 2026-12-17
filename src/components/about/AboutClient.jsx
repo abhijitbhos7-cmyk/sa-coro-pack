@@ -27,17 +27,10 @@ import {
 import { aboutPageData } from "@/data/homeData";
 import { siteConfig } from "@/data/siteConfig";
 
-const processImages = [
-  "/images/industries/ecommerce.jpg",
-  "/images/products/flat-boxes.jpg",
-  "/images/industries/pharma.jpg",
-  "/images/products/heavy-duty-boxes.jpg",
-];
-
 const heroStats = [
   { value: "20+", label: "Years of Experience" },
   { value: "100%", label: "Client Satisfaction" },
-  { value: "500+", label: "Customer Served" },
+  { value: "500+", label: "Clients Served" },
   { value: "520+", label: "Projects Completed" },
 ];
 
@@ -70,14 +63,12 @@ const visionTags = [
   "Circular Materials",
   "Robust Engineering",
   "Brand-Ready Finishes",
-  "Regional Supply",
-  "Cost-Efficient Innovation",
 ];
 
 const missionPillars = [
   "SKU & Flute Engineering",
   "ECT & Burst QA",
-  "Tracked Plant Dispatch",
+  "On-Time Plant Dispatch",
 ];
 
 const valueIcons = {
@@ -143,14 +134,6 @@ const SPLIT_CLIPS = {
     seam: "polygon(48.75% 0%, 49.3% 0%, 43.3% 100%, 42.75% 100%)",
   },
 };
-
-function splitIntoParagraphs(items = []) {
-  if (!Array.isArray(items) || items.length === 0) return [];
-  const midpoint = Math.ceil(items.length / 2);
-  const first = items.slice(0, midpoint).join(" ");
-  const second = items.slice(midpoint).join(" ");
-  return second ? [first, second] : [first];
-}
 
 function FadeIn({ children, delay = 0, className = "" }) {
   const prefersReducedMotion = useReducedMotion();
@@ -224,8 +207,6 @@ function VisionMissionSection() {
   const prefersReducedMotion = useReducedMotion();
   const [activeSide, setActiveSide] = useState("neutral");
 
-  const visionParagraphs = splitIntoParagraphs(aboutPageData.vision);
-  const missionParagraphs = splitIntoParagraphs(aboutPageData.mission);
   const activeClip = SPLIT_CLIPS[activeSide] || SPLIT_CLIPS.neutral;
 
   const transitionConfig = prefersReducedMotion
@@ -234,19 +215,15 @@ function VisionMissionSection() {
 
   return (
     <section className="border-y border-neutral-200 bg-[#f7f7f8]">
-      <div className="w-full site-px pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-24 lg:pb-12">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
+      <div className="w-full site-px pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-20 lg:pb-10">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
             <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
               Purpose &amp; Direction
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
               Our Vision &amp; Mission
             </h2>
-            <p className="mt-3 text-sm text-neutral-600 sm:text-base">
-              Driving reliable, sustainable packaging that strengthens supply
-              chains and elevates brands.
-            </p>
           </div>
 
           <div className="hidden items-center gap-1.5 rounded-lg border border-neutral-200 bg-white p-1 lg:inline-flex">
@@ -307,7 +284,7 @@ function VisionMissionSection() {
         </div>
 
         <div className="relative z-10 w-full lg:px-16 xl:px-20">
-          <div className="grid lg:min-h-[480px] lg:grid-cols-12 lg:items-center">
+          <div className="grid lg:min-h-[390px] lg:grid-cols-12 lg:items-center">
             <motion.div
               onMouseEnter={() => setActiveSide("vision")}
               onFocus={() => setActiveSide("vision")}
@@ -324,30 +301,31 @@ function VisionMissionSection() {
                     : 0,
               }}
               transition={transitionConfig}
-              className="bg-white px-5 py-10 outline-none sm:px-8 sm:py-14 lg:col-span-5 lg:bg-transparent lg:px-0 lg:py-16 lg:pr-4 xl:pr-6"
+              className="bg-white px-5 py-10 outline-none sm:px-8 sm:py-12 lg:col-span-5 lg:bg-transparent lg:px-0 lg:py-14 lg:pr-4 xl:pr-6"
             >
               <p className="text-[11px] font-bold tracking-[0.2em] text-brand-red uppercase">
                 01 / Long-Term Direction
               </p>
-              <h3 className="mt-2.5 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
+              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
                 OUR VISION
               </h3>
               <span
                 aria-hidden="true"
-                className="mt-4 block h-[3px] w-12 bg-brand-red"
+                className="mt-3.5 block h-[3px] w-12 bg-brand-red"
               />
 
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-neutral-700 sm:mt-6 sm:text-base sm:leading-7">
-                {visionParagraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
+              <p className="mt-5 text-sm leading-relaxed text-neutral-700 sm:text-base sm:leading-7">
+                To lead regional packaging through circular, eco-friendly
+                materials and robust corrugated engineering—eliminating transit
+                breakage while elevating brands with cost-efficient,
+                high-impact finishes.
+              </p>
 
-              <div className="mt-6 flex flex-wrap gap-2 sm:mt-7">
+              <div className="mt-6 flex flex-wrap gap-2">
                 {visionTags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-neutral-200 bg-[#f7f7f8] px-3 py-1.5 text-xs font-semibold text-brand-charcoal transition-colors hover:border-brand-red/40 hover:text-brand-red"
+                    className="rounded-md border border-neutral-200 bg-[#f7f7f8] px-3 py-1.5 text-xs font-semibold text-brand-charcoal"
                   >
                     {tag}
                   </span>
@@ -387,7 +365,7 @@ function VisionMissionSection() {
                     : 0,
               }}
               transition={transitionConfig}
-              className="relative overflow-hidden bg-[#14171a] px-5 py-10 text-white outline-none sm:px-8 sm:py-14 lg:col-span-5 lg:col-start-8 lg:overflow-visible lg:bg-transparent lg:px-0 lg:py-16 lg:pl-4 xl:pl-6"
+              className="relative overflow-hidden bg-[#14171a] px-5 py-10 text-white outline-none sm:px-8 sm:py-12 lg:col-span-5 lg:col-start-8 lg:overflow-visible lg:bg-transparent lg:px-0 lg:py-14 lg:pl-4 xl:pl-6"
             >
               <img
                 src="/images/hero/factory-hero.jpg"
@@ -400,21 +378,21 @@ function VisionMissionSection() {
                 <p className="text-[11px] font-bold tracking-[0.2em] text-red-400 uppercase">
                   02 / Daily Execution
                 </p>
-                <h3 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+                <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
                   OUR MISSION
                 </h3>
                 <span
                   aria-hidden="true"
-                  className="mt-4 block h-[3px] w-12 bg-brand-red"
+                  className="mt-3.5 block h-[3px] w-12 bg-brand-red"
                 />
 
-                <div className="mt-5 space-y-4 text-sm leading-relaxed text-neutral-200 sm:mt-6 sm:text-base sm:leading-7">
-                  {missionParagraphs.map((paragraph, idx) => (
-                    <p key={idx}>{paragraph}</p>
-                  ))}
-                </div>
+                <p className="mt-5 text-sm leading-relaxed text-neutral-200 sm:text-base sm:leading-7">
+                  To partner with businesses on exact SKU sizing, flute
+                  profiles, and rapid sampling—backed by strict ECT, burst, and
+                  moisture QA for on-time, tracked dispatch from our Pune plant.
+                </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-[11px] font-bold tracking-[0.14em] text-neutral-300 uppercase sm:mt-7">
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-[11px] font-bold tracking-[0.14em] text-neutral-300 uppercase">
                   {missionPillars.map((pillar) => (
                     <span key={pillar} className="inline-flex items-center gap-2">
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
@@ -469,14 +447,14 @@ function ParallaxClosingCta() {
               Partner With SA Coro Pack
             </p>
             <h2 className="mt-3 text-xl font-extrabold leading-tight tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
-              Let&apos;s Build Packaging That Protects, Promotes, and Performs.
+              Packaging That Protects, Promotes, and Performs.
             </h2>
-            <p className="mt-3.5 text-sm leading-relaxed text-neutral-600 sm:mt-4 sm:text-base">
-              Connect with our Pune plant for custom corrugated box sizing,
-              board-grade sampling, and dependable bulk B2B supply.
+            <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+              Connect with our Pune plant for custom sizing, rapid sampling, and
+              bulk B2B supply.
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 border-t border-neutral-100 pt-5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:pt-6">
+            <div className="mt-6 flex flex-col gap-3 border-t border-neutral-100 pt-5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:pt-6">
               <Link
                 href="/contact"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-red-dark sm:w-auto"
@@ -605,9 +583,9 @@ export default function AboutClient() {
         </div>
       </section>
 
-      <section className="bg-white py-12 sm:py-16 lg:py-24">
+      <section className="bg-white py-12 sm:py-16 lg:py-20">
         <div className="w-full site-px">
-          <div className="grid items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
             <FadeIn className="lg:col-span-6">
               <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
                 Our Heritage
@@ -616,32 +594,25 @@ export default function AboutClient() {
                 About Us
               </h2>
 
-              <p className="mt-5 text-base font-medium leading-relaxed text-neutral-800 sm:mt-6 sm:text-lg">
-                For everyday since 2005, SA Coro Pack has been making the best
-                packaging boxes. We help many types of businesses like FMCG,
-                Pharma, Cosmetics, Cloth shops, Retail Shops, and Online
-                sellers.
-              </p>
-
               <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:mt-5 sm:text-base sm:leading-7">
                 {aboutPageData.intro}
               </p>
 
-              <div className="mt-7 grid grid-cols-1 gap-4 border-t border-neutral-200 pt-6 sm:mt-8 sm:grid-cols-2 sm:gap-6 sm:pt-7">
+              <div className="mt-7 grid grid-cols-2 gap-4 border-t border-neutral-200 pt-6 sm:gap-6">
                 <div>
                   <p className="text-xs font-bold tracking-[0.14em] text-neutral-400 uppercase">
                     Established
                   </p>
                   <p className="mt-1 text-base font-bold text-brand-charcoal sm:text-lg">
-                    Pune, Maharashtra · 2005
+                    Pune · 2005
                   </p>
                 </div>
                 <div>
                   <p className="text-xs font-bold tracking-[0.14em] text-neutral-400 uppercase">
-                    Current Scale
+                    Monthly Scale
                   </p>
                   <p className="mt-1 text-base font-bold text-brand-charcoal sm:text-lg">
-                    300–350 Tons / Month
+                    300–350 Tons
                   </p>
                 </div>
               </div>
@@ -656,21 +627,13 @@ export default function AboutClient() {
                     className="h-full w-full object-cover transition duration-700 hover:scale-103"
                   />
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-neutral-200 bg-[#f8f8f9] px-4 py-3 text-xs text-neutral-600 sm:px-5 sm:py-3.5">
-                  <span className="font-semibold text-brand-charcoal">
-                    Precision Corrugated Cartons &amp; Industrial Box Lines
-                  </span>
-                  <span className="shrink-0 font-bold tracking-wider text-brand-red uppercase">
-                    ISO 9001:2015
-                  </span>
-                </div>
               </div>
             </FadeIn>
           </div>
 
           <FadeIn delay={0.06}>
-            <div className="mt-12 border-t border-neutral-200 pt-10 sm:mt-16 sm:pt-14 lg:mt-20 lg:pt-16">
-              <div className="grid items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="mt-12 border-t border-neutral-200 pt-10 sm:mt-16 sm:pt-14">
+              <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
                 <div className="lg:col-span-5">
                   <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
                     Material Engineering
@@ -681,11 +644,6 @@ export default function AboutClient() {
                   <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
                     {aboutPageData.qualityCopy}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
-                    We also care about nature. That is why we provide
-                    sustainable and eco-friendly packaging solutions that are
-                    good for the environment and also easy on your pocket.
-                  </p>
                 </div>
 
                 <div className="lg:col-span-7">
@@ -694,7 +652,7 @@ export default function AboutClient() {
                       <img
                         src="/images/products/mailer-boxes.jpg"
                         alt="Eco-Friendly Corrugated Packaging"
-                        className="h-full max-h-[280px] min-h-[210px] w-full object-cover sm:max-h-none"
+                        className="h-full max-h-[260px] min-h-[210px] w-full object-cover sm:max-h-none"
                       />
                     </div>
                     <div className="grid grid-cols-1 divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-[#f8f8f9] sm:col-span-6">
@@ -720,66 +678,13 @@ export default function AboutClient() {
         </div>
       </section>
 
-      <section className="border-y border-neutral-200 bg-[#f7f7f8] py-12 sm:py-16 lg:py-24">
-        <div className="w-full site-px">
-          <div className="flex flex-col justify-between gap-4 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end sm:pb-8">
-            <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
-                Standardized Workflow
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
-                Our Manufacturing Process
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-neutral-600">
-              Four engineered quality gates from your initial SKU specification
-              through tracked plant dispatch.
-            </p>
-          </div>
+      <VisionMissionSection />
 
-          <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-neutral-200 bg-neutral-200 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
-            {aboutPageData.workProcess.map((item, idx) => (
-              <FadeIn
-                key={item.step}
-                delay={idx * 0.05}
-                className="flex bg-white"
-              >
-                <div className="group flex w-full flex-col p-5 transition-colors duration-300 hover:bg-[#fafafa] sm:p-6 xl:p-7">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold tracking-[0.16em] text-brand-red uppercase">
-                      {item.step}
-                    </span>
-                    <span className="text-xs font-semibold tabular-nums text-neutral-400">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 aspect-[16/10] w-full overflow-hidden rounded-lg bg-neutral-100 sm:mt-5">
-                    <img
-                      src={processImages[idx]}
-                      alt={item.title}
-                      className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
-                    />
-                  </div>
-
-                  <h3 className="mt-5 text-base font-bold tracking-tight text-brand-charcoal transition-colors group-hover:text-brand-red sm:mt-6 sm:text-lg">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 sm:mt-2.5">
-                    {item.description}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-12 sm:py-16 lg:py-24">
+      <section className="bg-white py-12 sm:py-16 lg:py-20">
         <div className="w-full site-px">
           <div className="grid items-stretch gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
             <FadeIn className="flex flex-col lg:col-span-7">
-              <div className="relative min-h-[290px] flex-1 overflow-hidden rounded-xl border border-neutral-200 bg-[#14171a] sm:min-h-[420px]">
+              <div className="relative min-h-[290px] flex-1 overflow-hidden rounded-xl border border-neutral-200 bg-[#14171a] sm:min-h-[400px]">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={slideIndex}
@@ -866,34 +771,26 @@ export default function AboutClient() {
                 <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
                   {aboutPageData.officeEnergy.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
-                  {aboutPageData.officeEnergy.subtitle}
-                </p>
 
-                <ul className="mt-6 divide-y divide-neutral-200 border-y border-neutral-200 sm:mt-8">
+                <ul className="mt-6 divide-y divide-neutral-200 border-y border-neutral-200">
                   {aboutPageData.officeEnergy.points.map((point, idx) => {
                     const Icon = officeIcons[idx] || ShieldCheck;
                     return (
                       <li
                         key={point}
-                        className="flex items-start gap-3.5 py-4 sm:gap-4 sm:py-4.5"
+                        className="flex items-center gap-3.5 py-4 sm:gap-4"
                       >
-                        <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" />
-                        <div>
-                          <span className="text-[11px] font-bold tracking-[0.16em] text-neutral-400 uppercase">
-                            0{idx + 1}
-                          </span>
-                          <p className="mt-0.5 text-sm font-semibold text-brand-charcoal sm:text-base">
-                            {point}
-                          </p>
-                        </div>
+                        <Icon className="h-5 w-5 shrink-0 text-brand-red" />
+                        <p className="text-sm font-semibold text-brand-charcoal sm:text-base">
+                          {point}
+                        </p>
                       </li>
                     );
                   })}
                 </ul>
               </div>
 
-              <blockquote className="mt-7 border-l-2 border-brand-red pl-4 sm:mt-8 sm:pl-5">
+              <blockquote className="mt-6 border-l-2 border-brand-red pl-4 sm:mt-8 sm:pl-5">
                 <p className="text-sm font-semibold leading-relaxed text-brand-charcoal italic sm:text-base">
                   &ldquo;{aboutPageData.officeEnergy.quote}&rdquo;
                 </p>
@@ -903,9 +800,7 @@ export default function AboutClient() {
         </div>
       </section>
 
-      <VisionMissionSection />
-
-      <section className="bg-white py-12 sm:py-16 lg:py-24">
+      <section className="border-t border-neutral-200 bg-white py-12 sm:py-16 lg:py-20">
         <div className="w-full site-px">
           <div className="grid gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
@@ -916,20 +811,10 @@ export default function AboutClient() {
                 <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
                   Core Values
                 </h2>
-                <p className="mt-3.5 text-sm leading-relaxed text-neutral-600 sm:mt-4 sm:text-base">
-                  Five operating principles guiding every carton we engineer,
-                  every client timeline we commit to, and every ton of material
-                  we process in Pune.
+                <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                  Five principles guiding every carton, timeline, and dispatch
+                  from our Pune plant.
                 </p>
-
-                <div className="mt-6 border-t border-neutral-200 pt-5 sm:mt-7 sm:pt-6">
-                  <p className="text-xs font-bold tracking-[0.14em] text-neutral-400 uppercase">
-                    Quality Commitment
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-brand-charcoal">
-                    Reliable. Renewable. Customizable.
-                  </p>
-                </div>
               </div>
             </div>
 
@@ -948,9 +833,9 @@ export default function AboutClient() {
                       }`}
                     >
                       <div
-                        className={`group flex w-full flex-col justify-between p-5 transition-colors duration-200 hover:bg-[#fafafa] sm:p-7 ${
+                        className={`group flex w-full flex-col justify-between p-5 transition-colors duration-200 hover:bg-[#fafafa] sm:p-6 ${
                           isFeaturedSpan
-                            ? "sm:flex-row sm:items-center sm:gap-10"
+                            ? "sm:flex-row sm:items-center sm:gap-8"
                             : ""
                         }`}
                       >
@@ -963,13 +848,13 @@ export default function AboutClient() {
                               0{idx + 1}
                             </span>
                           </div>
-                          <h3 className="mt-4 text-base font-extrabold text-brand-charcoal transition-colors group-hover:text-brand-red sm:mt-5 sm:text-lg">
+                          <h3 className="mt-4 text-base font-extrabold text-brand-charcoal transition-colors group-hover:text-brand-red sm:text-lg">
                             {val.title}
                           </h3>
                         </div>
 
                         <p
-                          className={`mt-2 text-sm leading-relaxed text-neutral-600 sm:mt-2.5 ${
+                          className={`mt-2 text-sm leading-relaxed text-neutral-600 ${
                             isFeaturedSpan ? "sm:mt-0 sm:w-7/12" : ""
                           }`}
                         >
@@ -985,7 +870,7 @@ export default function AboutClient() {
         </div>
       </section>
 
-      <section className="border-t border-neutral-200 bg-[#f7f7f8] py-12 sm:py-16 lg:py-24">
+      <section className="border-t border-neutral-200 bg-[#f7f7f8] py-12 sm:py-16 lg:py-20">
         <div className="w-full site-px">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -1106,19 +991,19 @@ export default function AboutClient() {
                         </span>
                         <span className="h-5 w-px bg-neutral-300" />
                         <span className="text-xs font-bold tracking-[0.16em] text-neutral-500 uppercase">
-                          Milestone 0{activeYearIdx + 1} of 0{timeline.length}
+                          0{activeYearIdx + 1} / 0{timeline.length}
                         </span>
                       </div>
 
-                      <h3 className="mt-3.5 text-xl font-extrabold text-brand-charcoal sm:mt-4 sm:text-3xl">
+                      <h3 className="mt-3 text-xl font-extrabold text-brand-charcoal sm:mt-4 sm:text-3xl">
                         {activeMilestone.title}
                       </h3>
 
-                      <p className="mt-3 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-base">
+                      <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-base">
                         {activeMilestone.description}
                       </p>
 
-                      <div className="mt-5 inline-flex items-center gap-2 rounded-md border border-neutral-200 bg-[#f8f8f9] px-3.5 py-2 text-xs font-bold text-brand-charcoal sm:mt-6">
+                      <div className="mt-5 inline-flex items-center gap-2 rounded-md border border-neutral-200 bg-[#f8f8f9] px-3.5 py-2 text-xs font-bold text-brand-charcoal">
                         <Factory className="h-4 w-4 shrink-0 text-brand-red" />
                         <span>{activeMilestone.meta}</span>
                       </div>
@@ -1134,7 +1019,7 @@ export default function AboutClient() {
                     {activeMilestone.year} Production Benchmark
                   </p>
 
-                  <div className="mt-6 space-y-5 sm:mt-7 sm:space-y-6">
+                  <div className="mt-6 space-y-5">
                     <div>
                       <div className="flex items-baseline justify-between gap-2 text-xs font-medium">
                         <span className="text-neutral-400">

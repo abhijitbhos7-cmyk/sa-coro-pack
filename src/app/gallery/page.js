@@ -54,50 +54,50 @@ const galleryCategories =
 
 function getBentoClasses(idx, total) {
   if (total === 1) {
-    return "sm:col-span-2 lg:col-span-12 h-[320px] sm:h-[420px] lg:h-[500px]";
+    return "sm:col-span-2 lg:col-span-12 h-[300px] sm:h-[400px] lg:h-[480px]";
   }
 
   if (total === 2) {
-    return "sm:col-span-1 lg:col-span-6 h-[280px] sm:h-[340px] lg:h-[400px]";
+    return "sm:col-span-1 lg:col-span-6 h-[260px] sm:h-[340px] lg:h-[400px]";
   }
 
   if (total === 3) {
     if (idx === 0) {
-      return "sm:col-span-2 lg:col-span-7 lg:row-span-2 h-[300px] sm:h-[380px] lg:h-[540px]";
+      return "sm:col-span-2 lg:col-span-7 lg:row-span-2 h-[280px] sm:h-[360px] lg:h-[540px]";
     }
-    return "sm:col-span-1 lg:col-span-5 h-[260px] sm:h-[290px] lg:h-[258px]";
+    return "sm:col-span-1 lg:col-span-5 h-[250px] sm:h-[280px] lg:h-[258px]";
   }
 
   if (total === 4) {
     const isWide = idx === 0 || idx === 3;
     return `${
       isWide ? "lg:col-span-7" : "lg:col-span-5"
-    } h-[280px] sm:h-[330px] lg:h-[370px]`;
+    } h-[260px] sm:h-[320px] lg:h-[370px]`;
   }
 
   if (total === 5) {
-    if (idx === 0) return "lg:col-span-7 h-[280px] sm:h-[340px] lg:h-[380px]";
-    if (idx === 1) return "lg:col-span-5 h-[280px] sm:h-[340px] lg:h-[380px]";
-    return "lg:col-span-4 h-[260px] sm:h-[300px] lg:h-[320px]";
+    if (idx === 0) return "lg:col-span-7 h-[260px] sm:h-[330px] lg:h-[380px]";
+    if (idx === 1) return "lg:col-span-5 h-[260px] sm:h-[330px] lg:h-[380px]";
+    return "lg:col-span-4 h-[250px] sm:h-[290px] lg:h-[320px]";
   }
 
   if (total === 6) {
-    if (idx === 0) return "lg:col-span-7 h-[280px] sm:h-[340px] lg:h-[380px]";
-    if (idx === 1) return "lg:col-span-5 h-[280px] sm:h-[340px] lg:h-[380px]";
-    if (idx === 2) return "lg:col-span-5 h-[280px] sm:h-[340px] lg:h-[380px]";
-    if (idx === 3) return "lg:col-span-7 h-[280px] sm:h-[340px] lg:h-[380px]";
-    return "lg:col-span-6 h-[280px] sm:h-[330px] lg:h-[360px]";
+    if (idx === 0) return "lg:col-span-7 h-[260px] sm:h-[330px] lg:h-[380px]";
+    if (idx === 1) return "lg:col-span-5 h-[260px] sm:h-[330px] lg:h-[380px]";
+    if (idx === 2) return "lg:col-span-5 h-[260px] sm:h-[330px] lg:h-[380px]";
+    if (idx === 3) return "lg:col-span-7 h-[260px] sm:h-[330px] lg:h-[380px]";
+    return "lg:col-span-6 h-[260px] sm:h-[320px] lg:h-[360px]";
   }
 
   const remainder = total % 5;
   const isTrailingPair = remainder === 2 && idx >= total - 2;
   if (isTrailingPair) {
-    return "lg:col-span-6 h-[280px] sm:h-[340px] lg:h-[370px]";
+    return "lg:col-span-6 h-[260px] sm:h-[330px] lg:h-[370px]";
   }
 
   const isTrailingSingle = remainder === 1 && idx === total - 1;
   if (isTrailingSingle) {
-    return "sm:col-span-2 lg:col-span-12 h-[300px] sm:h-[380px] lg:h-[420px]";
+    return "sm:col-span-2 lg:col-span-12 h-[280px] sm:h-[360px] lg:h-[420px]";
   }
 
   const blockIndex = Math.floor(idx / 5);
@@ -107,15 +107,15 @@ function getBentoClasses(idx, total) {
   if (pos === 0) {
     return `${
       flipWide ? "lg:col-span-5" : "lg:col-span-7"
-    } h-[280px] sm:h-[340px] lg:h-[380px]`;
+    } h-[260px] sm:h-[330px] lg:h-[380px]`;
   }
   if (pos === 1) {
     return `${
       flipWide ? "lg:col-span-7" : "lg:col-span-5"
-    } h-[280px] sm:h-[340px] lg:h-[380px]`;
+    } h-[260px] sm:h-[330px] lg:h-[380px]`;
   }
 
-  return "lg:col-span-4 h-[260px] sm:h-[300px] lg:h-[320px]";
+  return "lg:col-span-4 h-[250px] sm:h-[290px] lg:h-[320px]";
 }
 
 export default function GalleryPage() {
@@ -228,7 +228,7 @@ export default function GalleryPage() {
     <div className="bg-white">
       <section
         ref={heroRef}
-        className="relative flex min-h-[260px] flex-col justify-center overflow-hidden bg-[#14171a] text-white sm:min-h-[300px]"
+        className="relative flex min-h-[240px] flex-col justify-center overflow-hidden bg-[#14171a] text-white sm:min-h-[290px]"
       >
         <motion.img
           src="/images/hero/factory-hero.jpg"
@@ -242,27 +242,27 @@ export default function GalleryPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#14171a]/95 via-[#14171a]/78 to-[#14171a]/48" />
 
-        <div className="relative z-10 flex flex-1 items-center py-14 sm:py-16">
+        <div className="relative z-10 flex flex-1 items-center py-12 sm:py-16">
           <div className="w-full site-px">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: EASE_SMOOTH }}
-              className="max-w-3xl"
+              className="max-w-2xl"
             >
               <div className="inline-flex items-center gap-2.5 border-l-2 border-red-500 pl-3">
                 <span className="text-xs font-bold tracking-[0.2em] text-neutral-300 uppercase">
-                  Showcase · Visual Archive
+                  Visual Archive
                 </span>
               </div>
 
-              <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+              <h1 className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
                 Gallery
               </h1>
 
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
-                Explore our packaging craft: corrugated boxes, industrial
-                tapes, custom prints, and logistics packaging in action.
+              <p className="mt-3.5 text-sm leading-relaxed text-neutral-300 sm:text-base">
+                Corrugated cartons, industrial tapes, and custom prints in
+                action.
               </p>
             </motion.div>
           </div>
@@ -275,11 +275,11 @@ export default function GalleryPage() {
           className="border-b border-neutral-200 bg-white/95 backdrop-blur-md lg:sticky lg:z-30"
         >
           <div className="w-full site-px py-3.5">
-            <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div
                 role="tablist"
                 aria-label="Gallery Categories"
-                className="flex items-center gap-2 overflow-x-auto pb-1 sm:overflow-visible sm:pb-0"
+                className="no-scrollbar -mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:overflow-visible sm:px-0 sm:pb-0"
               >
                 {galleryCategories.map((cat) => {
                   const isActive = selectedCategory === cat;
@@ -292,7 +292,7 @@ export default function GalleryPage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleCategorySelect(cat)}
-                      className={`relative inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                      className={`relative inline-flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
                         isActive
                           ? "text-white"
                           : "border border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:text-brand-charcoal"
@@ -331,7 +331,7 @@ export default function GalleryPage() {
                 </span>
 
                 <div
-                  className="inline-flex items-center rounded-lg border border-neutral-200 bg-[#f8f8f9] p-1"
+                  className="inline-flex shrink-0 items-center rounded-lg border border-neutral-200 bg-[#f8f8f9] p-1"
                   role="group"
                   aria-label="Gallery layout mode"
                 >
@@ -367,31 +367,15 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        <section className="bg-[#f7f7f8] py-12 lg:py-16">
+        <section className="bg-[#f7f7f8] py-8 sm:py-12 lg:py-14">
           <div className="w-full site-px">
-            <div className="mb-8 flex flex-col justify-between gap-2 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
-                  Craft &amp; Production Finish
-                </p>
-                <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-                  {selectedCategory === "All"
-                    ? "Complete Visual Showcase"
-                    : selectedCategory}
-                </h2>
-              </div>
-              <p className="text-xs font-medium text-neutral-500 sm:text-sm">
-                Select any photograph to open full-screen inspection
-              </p>
-            </div>
-
             {viewMode === "bento" ? (
               <motion.div
                 key={`bento-${selectedCategory}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.22 }}
-                className="grid gap-6 sm:grid-cols-2 lg:grid-cols-12"
+                className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12"
               >
                 <AnimatePresence mode="popLayout">
                   {filteredItems.map((item, idx) => (
@@ -432,13 +416,10 @@ export default function GalleryPage() {
                         </span>
                       </div>
 
-                      <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                      <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
                         <div className="flex items-end justify-between gap-4">
                           <div className="min-w-0">
-                            <span className="text-[11px] font-bold tracking-[0.18em] text-red-400 uppercase tabular-nums">
-                              {String(idx + 1).padStart(2, "0")}
-                            </span>
-                            <h3 className="mt-1 text-lg font-extrabold tracking-tight text-white sm:text-xl">
+                            <h3 className="text-base font-extrabold tracking-tight text-white sm:text-xl">
                               {item.title}
                             </h3>
                             {item.caption && (
@@ -469,7 +450,7 @@ export default function GalleryPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.22 }}
-                className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
               >
                 {filteredItems.map((item, idx) => (
                   <motion.figure
@@ -500,16 +481,11 @@ export default function GalleryPage() {
                       </span>
                     </div>
 
-                    <figcaption className="flex items-center justify-between gap-3 p-5">
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-bold tracking-[0.14em] text-brand-red uppercase">
-                          {item.category}
-                        </p>
-                        <h3 className="mt-0.5 truncate text-base font-extrabold text-brand-charcoal transition-colors group-hover:text-brand-red">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <span className="text-xs font-bold tabular-nums text-neutral-400">
+                    <figcaption className="flex items-center justify-between gap-3 p-4 sm:p-5">
+                      <h3 className="truncate text-sm font-extrabold text-brand-charcoal transition-colors group-hover:text-brand-red sm:text-base">
+                        {item.title}
+                      </h3>
+                      <span className="shrink-0 text-xs font-bold tabular-nums text-neutral-400">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                     </figcaption>
@@ -521,47 +497,44 @@ export default function GalleryPage() {
         </section>
       </div>
 
-      <section className="border-t border-neutral-200 bg-white py-14 lg:py-16">
+      <section className="border-t border-neutral-200 bg-white py-10 sm:py-14 lg:py-16">
         <div className="w-full site-px">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.48, ease: EASE_SMOOTH }}
-            className="relative overflow-hidden rounded-xl border border-neutral-800 bg-[#14171a] p-8 text-white sm:p-10 lg:p-12"
+            className="relative overflow-hidden rounded-xl border border-neutral-800 bg-[#14171a] p-6 text-white sm:p-10 lg:p-12"
           >
             <span
               aria-hidden="true"
               className="absolute inset-y-0 left-0 w-1.5 bg-brand-red"
             />
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-              <div className="max-w-2xl">
-                <p className="text-xs font-bold tracking-[0.18em] text-red-400 uppercase">
-                  Physical Samples &amp; Print Proofs
-                </p>
-                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                  Want to Inspect Our Board Quality &amp; Print Finish Firsthand?
+              <div className="max-w-xl">
+                <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+                  Inspect Our Board &amp; Print Quality Firsthand
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-neutral-300 sm:text-base">
-                  Request physical carton samples, custom printed tape mockups,
-                  or a plant-direct bulk quote from our Pune manufacturing unit.
+                <p className="mt-2 text-sm leading-relaxed text-neutral-300 sm:text-base">
+                  Request physical carton samples or a bulk quote from our Pune
+                  plant.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-brand-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-red-dark"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-red-dark sm:w-auto"
                 >
                   Request Samples
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href={siteConfig.officePhoneHref}
-                  className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-brand-charcoal"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-brand-charcoal sm:w-auto"
                 >
-                  <Phone className="h-4 w-4 text-red-400" />
-                  <span>{siteConfig.officePhone}</span>
+                  <Phone className="h-4 w-4 shrink-0 text-red-400" />
+                  <span className="tabular-nums">{siteConfig.officePhone}</span>
                 </a>
               </div>
             </div>
@@ -580,14 +553,14 @@ export default function GalleryPage() {
             role="dialog"
             aria-modal="true"
             aria-label={activeLightboxItem.title}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0e1114]/95 p-4 backdrop-blur-md sm:p-6 lg:p-8"
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0e1114]/95 p-3 backdrop-blur-md sm:p-6 lg:p-8"
           >
             <div
               onClick={(e) => e.stopPropagation()}
               className="flex items-center justify-between gap-4"
             >
-              <div className="flex items-center gap-3">
-                <span className="rounded-md bg-brand-red px-2.5 py-1 text-xs font-bold tracking-wider text-white uppercase">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <span className="rounded-md bg-brand-red px-2.5 py-1 text-[11px] font-bold tracking-wider text-white uppercase sm:text-xs">
                   {activeLightboxItem.category}
                 </span>
                 <span className="text-xs font-bold tabular-nums text-neutral-400">
@@ -608,14 +581,14 @@ export default function GalleryPage() {
 
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative my-4 flex flex-1 items-center justify-center overflow-hidden"
+              className="relative my-3 flex flex-1 items-center justify-center overflow-hidden sm:my-4"
             >
               {filteredItems.length > 1 && (
                 <button
                   type="button"
                   onClick={handlePrevLightbox}
                   aria-label="Previous image"
-                  className="absolute left-0 z-10 flex h-11 w-11 items-center justify-center rounded-md border border-white/20 bg-black/60 text-white backdrop-blur-xs transition hover:border-brand-red hover:bg-brand-red sm:left-2"
+                  className="absolute left-0 z-10 flex h-10 w-10 items-center justify-center rounded-md border border-white/20 bg-black/60 text-white backdrop-blur-xs transition hover:border-brand-red hover:bg-brand-red sm:left-2 sm:h-11 sm:w-11"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -630,7 +603,7 @@ export default function GalleryPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.25, ease: EASE_SMOOTH }}
-                  className="max-h-[64vh] max-w-[90vw] rounded-xl border border-white/15 object-contain shadow-2xl sm:max-w-[78vw]"
+                  className="max-h-[58vh] max-w-[88vw] rounded-xl border border-white/15 object-contain shadow-2xl sm:max-h-[64vh] sm:max-w-[78vw]"
                 />
               </AnimatePresence>
 
@@ -639,7 +612,7 @@ export default function GalleryPage() {
                   type="button"
                   onClick={handleNextLightbox}
                   aria-label="Next image"
-                  className="absolute right-0 z-10 flex h-11 w-11 items-center justify-center rounded-md border border-white/20 bg-black/60 text-white backdrop-blur-xs transition hover:border-brand-red hover:bg-brand-red sm:right-2"
+                  className="absolute right-0 z-10 flex h-10 w-10 items-center justify-center rounded-md border border-white/20 bg-black/60 text-white backdrop-blur-xs transition hover:border-brand-red hover:bg-brand-red sm:right-2 sm:h-11 sm:w-11"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -648,15 +621,15 @@ export default function GalleryPage() {
 
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mx-auto w-full max-w-5xl rounded-xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm sm:p-5"
+              className="mx-auto w-full max-w-5xl rounded-xl border border-white/10 bg-white/[0.06] p-3.5 backdrop-blur-sm sm:p-5"
             >
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                <div>
-                  <h3 className="text-lg font-extrabold text-white sm:text-xl">
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <div className="min-w-0">
+                  <h3 className="truncate text-base font-extrabold text-white sm:text-xl">
                     {activeLightboxItem.title}
                   </h3>
                   {activeLightboxItem.caption && (
-                    <p className="mt-1 text-xs text-neutral-300 sm:text-sm">
+                    <p className="mt-0.5 line-clamp-1 text-xs text-neutral-300 sm:text-sm">
                       {activeLightboxItem.caption}
                     </p>
                   )}
@@ -667,7 +640,7 @@ export default function GalleryPage() {
                     activeLightboxItem.title
                   )}`}
                   onClick={handleCloseLightbox}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-brand-red px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-red-dark sm:text-sm"
+                  className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-md bg-brand-red px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-red-dark sm:w-auto sm:px-5 sm:text-sm"
                 >
                   Request Similar Packaging
                   <ArrowRight className="h-4 w-4" />
@@ -675,14 +648,14 @@ export default function GalleryPage() {
               </div>
 
               {filteredItems.length > 1 && (
-                <div className="mt-4 flex items-center gap-2 overflow-x-auto border-t border-white/10 pt-3.5 pb-0.5">
+                <div className="no-scrollbar mt-3.5 flex items-center gap-2 overflow-x-auto border-t border-white/10 pt-3 pb-0.5 sm:mt-4 sm:pt-3.5">
                   {filteredItems.map((thumb, tIdx) => (
                     <button
                       key={`thumb-${thumb.id}`}
                       type="button"
                       onClick={() => setLightboxIndex(tIdx)}
                       aria-label={`Inspect ${thumb.title}`}
-                      className={`h-12 w-18 shrink-0 overflow-hidden rounded-md border-2 transition ${
+                      className={`h-11 w-16 shrink-0 overflow-hidden rounded-md border-2 transition sm:h-12 sm:w-18 ${
                         tIdx === lightboxIndex
                           ? "border-red-500 opacity-100"
                           : "border-transparent opacity-50 hover:opacity-85"

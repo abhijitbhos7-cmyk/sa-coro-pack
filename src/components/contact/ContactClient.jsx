@@ -15,7 +15,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  ShieldCheck,
   UserCheck,
 } from "lucide-react";
 import QuoteForm from "@/components/forms/QuoteForm";
@@ -67,9 +66,7 @@ export default function ContactClient() {
       : FALLBACK_EMAILS;
   const hours = siteConfig?.hours || FALLBACK_HOURS;
 
-  const mapQuery = encodeURIComponent(
-    `SA Coro Pack, ${address}`
-  );
+  const mapQuery = encodeURIComponent(`SA Coro Pack, ${address}`);
   const mapDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
   const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
 
@@ -83,38 +80,11 @@ export default function ContactClient() {
     }
   };
 
-  const quickChannels = [
-    {
-      icon: Phone,
-      label: "Plant Office Desk",
-      value: officePhone,
-      href: officePhoneHref,
-    },
-    {
-      icon: Mail,
-      label: "Sales & RFQ Email",
-      value: emails[0],
-      href: `mailto:${emails[0]}`,
-    },
-    {
-      icon: Clock,
-      label: "Production Hours",
-      value: "Mon–Sat · 8 AM – 8 PM",
-      href: "#plant-location",
-    },
-    {
-      icon: MapPin,
-      label: "Manufacturing Unit",
-      value: "Uruli Devachi, Pune",
-      href: "#plant-location",
-    },
-  ];
-
   return (
     <div className="bg-white">
       <section
         ref={heroRef}
-        className="relative flex min-h-[390px] flex-col justify-between overflow-hidden bg-[#14171a] text-white sm:min-h-[440px]"
+        className="relative flex min-h-[240px] flex-col justify-center overflow-hidden bg-[#14171a] text-white sm:min-h-[290px]"
       >
         <motion.img
           src="/images/hero/factory-hero.jpg"
@@ -128,65 +98,36 @@ export default function ContactClient() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#14171a]/95 via-[#14171a]/80 to-[#14171a]/50" />
 
-        <div className="relative z-10 flex flex-1 items-center py-14 sm:py-16">
+        <div className="relative z-10 flex flex-1 items-center py-12 sm:py-16">
           <div className="w-full site-px">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: EASE_SMOOTH }}
-              className="max-w-3xl"
+              className="max-w-2xl"
             >
               <div className="inline-flex items-center gap-2.5 border-l-2 border-red-500 pl-3">
                 <span className="text-xs font-bold tracking-[0.2em] text-neutral-300 uppercase">
-                  Contact · Plant-Direct B2B Desk
+                  Plant-Direct B2B Desk
                 </span>
               </div>
 
-              <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+              <h1 className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
                 Get In Touch
               </h1>
 
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
-                We&apos;d love to hear from you. Send us your requirements and
-                our team will respond as soon as possible.
+              <p className="mt-3.5 text-sm leading-relaxed text-neutral-300 sm:text-base">
+                Share your packaging requirements for quick sampling and
+                plant-direct pricing.
               </p>
             </motion.div>
           </div>
         </div>
-
-        <div className="relative z-10 border-t border-white/10 bg-[#14171a]/95">
-          <div className="w-full site-px">
-            <div className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-              {quickChannels.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="group flex items-center gap-3.5 px-4 py-4.5 transition-colors hover:bg-white/[0.04] sm:px-6 sm:py-5"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-red-400 transition-colors group-hover:border-brand-red group-hover:bg-brand-red group-hover:text-white">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">
-                        {item.label}
-                      </p>
-                      <p className="mt-0.5 truncate text-sm font-bold text-white group-hover:text-red-300">
-                        {item.value}
-                      </p>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </div>
       </section>
 
-      <section className="bg-[#f7f7f8] py-14 lg:py-20">
+      <section className="bg-[#f7f7f8] py-10 sm:py-14 lg:py-20">
         <div className="w-full site-px">
-          <div className="grid items-stretch gap-8 lg:grid-cols-12">
+          <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -194,29 +135,25 @@ export default function ContactClient() {
               transition={{ duration: 0.45, ease: EASE_SMOOTH }}
               className="flex flex-col gap-6 lg:col-span-5"
             >
-              <div className="flex-1 rounded-xl border border-neutral-200/90 bg-white p-7 shadow-[0_8px_28px_rgba(0,0,0,0.04)] sm:p-8">
+              <div className="flex-1 rounded-xl border border-neutral-200/90 bg-white p-5 shadow-[0_8px_28px_rgba(0,0,0,0.04)] sm:p-8">
                 <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
                   Plant &amp; Sales Office
                 </p>
-                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal">
+                <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-brand-charcoal sm:text-2xl">
                   Contact Information
                 </h2>
-                <p className="mt-2 text-sm text-neutral-600">
-                  Reach our Pune dispatch office directly for order status,
-                  sampling appointments, or bulk industrial supply.
-                </p>
 
-                <div className="mt-7 divide-y divide-neutral-100 border-t border-neutral-100">
-                  <div className="flex items-start justify-between gap-4 py-4.5">
-                    <div className="flex items-start gap-3.5">
+                <div className="mt-5 divide-y divide-neutral-100 border-t border-neutral-100 sm:mt-6">
+                  <div className="flex items-start justify-between gap-3 py-4">
+                    <div className="flex min-w-0 items-start gap-3">
                       <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-brand-red">
                         <MapPin className="h-4 w-4" />
                       </span>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-xs font-bold tracking-wide text-brand-charcoal uppercase">
                           Factory &amp; Office
                         </p>
-                        <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+                        <p className="mt-1 text-sm leading-relaxed break-words text-neutral-600">
                           {address}
                         </p>
                       </div>
@@ -235,29 +172,29 @@ export default function ContactClient() {
                     </button>
                   </div>
 
-                  <div className="flex items-start gap-3.5 py-4.5">
+                  <div className="flex items-start gap-3 py-4">
                     <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-brand-red">
                       <Phone className="h-4 w-4" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs font-bold tracking-wide text-brand-charcoal uppercase">
                         Office Phone
                       </p>
                       <a
                         href={officePhoneHref}
-                        className="mt-1 inline-block text-sm font-semibold text-neutral-700 transition hover:text-brand-red"
+                        className="mt-1 inline-block text-sm font-semibold tabular-nums text-neutral-700 transition hover:text-brand-red"
                       >
                         {officePhone}
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start justify-between gap-4 py-4.5">
-                    <div className="flex items-start gap-3.5">
+                  <div className="flex items-start justify-between gap-3 py-4">
+                    <div className="flex min-w-0 items-start gap-3">
                       <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-brand-red">
                         <Mail className="h-4 w-4" />
                       </span>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-xs font-bold tracking-wide text-brand-charcoal uppercase">
                           Email
                         </p>
@@ -266,7 +203,7 @@ export default function ContactClient() {
                             <a
                               key={email}
                               href={`mailto:${email}`}
-                              className="text-sm font-medium text-neutral-700 transition hover:text-brand-red"
+                              className="text-sm font-medium break-all text-neutral-700 transition hover:text-brand-red"
                             >
                               {email}
                             </a>
@@ -288,11 +225,11 @@ export default function ContactClient() {
                     </button>
                   </div>
 
-                  <div className="flex items-start gap-3.5 pt-4.5">
+                  <div className="flex items-start gap-3 pt-4">
                     <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-brand-red">
                       <Clock className="h-4 w-4" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs font-bold tracking-wide text-brand-charcoal uppercase">
                         Office Hours
                       </p>
@@ -302,7 +239,7 @@ export default function ContactClient() {
                 </div>
               </div>
 
-              <div className="relative overflow-hidden rounded-xl border border-neutral-800 bg-[#14171a] p-7 text-white shadow-[0_14px_36px_rgba(0,0,0,0.14)] sm:p-8">
+              <div className="relative overflow-hidden rounded-xl border border-neutral-800 bg-[#14171a] p-5 text-white shadow-[0_14px_36px_rgba(0,0,0,0.14)] sm:p-8">
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1 bg-brand-red"
@@ -312,7 +249,7 @@ export default function ContactClient() {
                     <p className="text-[11px] font-bold tracking-[0.18em] text-red-400 uppercase">
                       Leadership Desk
                     </p>
-                    <h3 className="mt-1 text-xl font-extrabold text-white">
+                    <h3 className="mt-1 text-lg font-extrabold text-white sm:text-xl">
                       Direct Management Contacts
                     </h3>
                   </div>
@@ -321,7 +258,7 @@ export default function ContactClient() {
                   </span>
                 </div>
 
-                <div className="mt-6 divide-y divide-white/10 border-t border-white/10">
+                <div className="mt-5 divide-y divide-white/10 border-t border-white/10">
                   {MANAGEMENT_CONTACTS.map((person) => (
                     <div key={person.name} className="py-4 first:pt-4 last:pb-0">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -366,49 +303,37 @@ export default function ContactClient() {
 
       <section
         id="plant-location"
-        className="scroll-mt-28 border-t border-neutral-200 bg-white py-14 lg:py-20"
+        className="scroll-mt-28 border-t border-neutral-200 bg-white py-10 sm:py-14 lg:py-20"
       >
         <div className="w-full site-px">
-          <div className="grid items-stretch gap-8 lg:grid-cols-12">
-            <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-[#f8f8f9] p-7 sm:p-9 lg:col-span-5">
+          <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12">
+            <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-[#f8f8f9] p-5 sm:p-8 lg:col-span-5">
               <div>
                 <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
-                  Visit Our Manufacturing Unit
+                  Plant Location
                 </p>
-                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
-                  Pune Corrugation Plant &amp; Dispatch Yard
+                <h2 className="mt-2 text-xl font-extrabold tracking-tight text-brand-charcoal sm:text-3xl">
+                  Pune Corrugation Unit
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-                  Located along Wadki – Uruli Devachi Road with direct highway
-                  connectivity for bulk B2B deliveries across Pune, PCMC,
-                  Chakan, Ranjangaon, Mumbai, and Maharashtra.
+                  Direct highway dispatch from Wadki – Uruli Devachi Road across
+                  Pune, PCMC, Chakan, Ranjangaon, and Maharashtra.
                 </p>
-
-                <div className="mt-6 space-y-3 border-t border-neutral-200 pt-6 text-sm text-neutral-700">
-                  <div className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
-                    <span>{address}</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-brand-red" />
-                    <span>ISO 9001:2015 Certified · In-House ECT &amp; Burst QA</span>
-                  </div>
-                </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
                 <a
                   href={mapDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-brand-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-red-dark"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-red-dark sm:w-auto"
                 >
                   Open in Google Maps
                   <ExternalLink className="h-4 w-4" />
                 </a>
                 <a
                   href={officePhoneHref}
-                  className="inline-flex items-center gap-2 rounded-md border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-brand-charcoal transition hover:border-brand-red hover:text-brand-red"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-brand-charcoal transition hover:border-brand-red hover:text-brand-red sm:w-auto"
                 >
                   <Phone className="h-4 w-4 text-brand-red" />
                   <span>Call Before Visit</span>
@@ -416,13 +341,13 @@ export default function ContactClient() {
               </div>
             </div>
 
-            <div className="min-h-[340px] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 lg:col-span-7 lg:min-h-[400px]">
+            <div className="min-h-[300px] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 sm:min-h-[340px] lg:col-span-7 lg:min-h-[380px]">
               <iframe
                 title="SA Coro Pack Pune Plant Location"
                 src={mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-full min-h-[340px] w-full border-0 lg:min-h-[400px]"
+                className="h-full min-h-[300px] w-full border-0 sm:min-h-[340px] lg:min-h-[380px]"
               />
             </div>
           </div>
