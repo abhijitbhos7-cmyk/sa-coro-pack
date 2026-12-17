@@ -13,7 +13,7 @@ export default function HomePage() {
 
       <div
         id="home-content"
-        className="relative z-10 bg-white shadow-[0_-24px_60px_rgba(0,0,0,0.35)]"
+        className="relative z-10 overflow-x-clip bg-white shadow-[0_-24px_60px_rgba(0,0,0,0.35)]"
       >
         <StatsStrip />
         <FeaturesGrid />

@@ -98,11 +98,11 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
   return (
     <div className="bg-white">
       <section className="border-b border-white/10 bg-[#14171a] text-white">
-        <div className="w-full px-4 py-6 sm:px-6 lg:px-10 lg:py-7">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="w-full site-px py-4 sm:py-6 lg:py-7">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
             <nav
               aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-1.5 text-xs text-neutral-400"
+              className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-relaxed text-neutral-400"
             >
               <Link href="/" className="transition hover:text-white">
                 Home
@@ -128,7 +128,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               href={`/products?category=${encodeURIComponent(
                 product.category
               )}`}
-              className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-neutral-300 transition hover:text-red-400"
+              className="inline-flex w-fit shrink-0 items-center gap-1.5 text-xs font-semibold text-neutral-300 transition hover:text-red-400"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to {product.category}
@@ -137,9 +137,9 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
         </div>
       </section>
 
-      <section className="bg-white py-12 lg:py-16">
-        <div className="w-full px-4 sm:px-6 lg:px-10">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="bg-white py-8 sm:py-12 lg:py-16">
+        <div className="w-full site-px">
+          <div className="grid items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -168,31 +168,33 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   />
                 </div>
 
-                <span className="absolute top-4 left-4 rounded-md border border-white/15 bg-[#14171a]/80 px-3 py-1 text-xs font-semibold tracking-wide text-white backdrop-blur-md">
+                <span className="absolute top-3 left-3 rounded-md border border-white/15 bg-[#14171a]/80 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md sm:top-4 sm:left-4 sm:px-3 sm:text-xs">
                   {product.category}
                 </span>
 
-                <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-[#14171a]/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition group-hover:border-brand-red group-hover:bg-brand-red">
+                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-[#14171a]/80 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md transition group-hover:border-brand-red group-hover:bg-brand-red sm:right-4 sm:bottom-4 sm:px-3 sm:text-xs">
                   <Maximize2 className="h-3.5 w-3.5" />
                   Inspect Finish
                 </span>
               </div>
 
-              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-3 sm:gap-3">
                 {ASSURANCE_ITEMS.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.title}
-                      className="rounded-xl border border-neutral-200/90 bg-[#f8f8f9] p-4"
+                      className="flex items-center gap-3 rounded-xl border border-neutral-200/90 bg-[#f8f8f9] p-3.5 sm:block sm:p-4"
                     >
-                      <Icon className="h-4 w-4 text-brand-red" />
-                      <p className="mt-2.5 text-xs font-bold text-brand-charcoal">
-                        {item.title}
-                      </p>
-                      <p className="mt-0.5 text-[11px] leading-snug text-neutral-500">
-                        {item.subtitle}
-                      </p>
+                      <Icon className="h-4 w-4 shrink-0 text-brand-red" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-brand-charcoal sm:mt-2.5">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 text-[11px] leading-snug text-neutral-500">
+                          {item.subtitle}
+                        </p>
+                      </div>
                     </div>
                   );
                 })}
@@ -211,18 +213,18 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 </span>
               </div>
 
-              <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-brand-charcoal sm:text-4xl lg:text-[42px]">
+              <h1 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-brand-charcoal sm:text-4xl lg:text-[42px]">
                 {product.name}
               </h1>
 
-              <p className="mt-4 text-base leading-relaxed text-neutral-600">
+              <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:mt-4 sm:text-base">
                 {product.shortDesc}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3 border-y border-neutral-200 py-5">
+              <div className="mt-6 grid grid-cols-1 gap-2.5 border-y border-neutral-200 py-5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <a
                   href="#product-quote"
-                  className="inline-flex items-center gap-2 rounded-lg bg-brand-red px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-red-dark"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-red px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-red-dark sm:w-auto"
                 >
                   Request Custom Quote
                   <ArrowRight className="h-4 w-4" />
@@ -232,7 +234,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   href={whatsappDirectHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold text-brand-charcoal transition hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-700"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold text-brand-charcoal transition hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 sm:w-auto"
                 >
                   <MessageCircle className="h-4 w-4 text-emerald-600" />
                   WhatsApp Inquiry
@@ -240,7 +242,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
 
                 <a
                   href={officePhoneHref}
-                  className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-[#f8f8f9] px-4 py-3 text-sm font-semibold text-brand-charcoal transition hover:border-brand-red hover:text-brand-red"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-[#f8f8f9] px-4 py-3 text-sm font-semibold text-brand-charcoal transition hover:border-brand-red hover:text-brand-red sm:w-auto"
                 >
                   <Phone className="h-4 w-4 text-brand-red" />
                   <span className="tabular-nums">{officePhone}</span>
@@ -248,15 +250,15 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               </div>
 
               {features.length > 0 && (
-                <div className="mt-8">
+                <div className="mt-7 sm:mt-8">
                   <h2 className="text-xs font-bold tracking-[0.18em] text-brand-charcoal uppercase">
                     Key Features
                   </h2>
-                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <ul className="mt-3.5 grid gap-2.5 sm:mt-4 sm:grid-cols-2 sm:gap-3">
                     {features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-start gap-2.5 rounded-lg border border-neutral-200/80 bg-[#fafafa] px-4 py-3 text-sm text-neutral-700"
+                        className="flex items-start gap-2.5 rounded-lg border border-neutral-200/80 bg-[#fafafa] px-3.5 py-3 text-sm text-neutral-700 sm:px-4"
                       >
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
                         <span>{feat}</span>
@@ -267,8 +269,8 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               )}
 
               {specsEntries.length > 0 && (
-                <div className="mt-9">
-                  <div className="flex items-center justify-between gap-2">
+                <div className="mt-8 sm:mt-9">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-xs font-bold tracking-[0.18em] text-brand-charcoal uppercase">
                       Technical Specifications
                     </h2>
@@ -278,17 +280,17 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   </div>
 
                   <div className="mt-3.5 overflow-hidden rounded-xl border border-neutral-200">
-                    <table className="w-full text-left text-sm">
+                    <table className="w-full table-fixed text-left text-sm">
                       <tbody className="divide-y divide-neutral-200">
                         {specsEntries.map(([key, value]) => (
                           <tr
                             key={key}
                             className="transition-colors hover:bg-[#fafafa]"
                           >
-                            <th className="w-2/5 bg-[#f7f7f8] px-5 py-3.5 text-xs font-bold tracking-wide text-brand-charcoal uppercase sm:w-1/3">
+                            <th className="w-[42%] bg-[#f7f7f8] px-3.5 py-3 align-top text-[11px] font-bold tracking-wide break-words text-brand-charcoal uppercase sm:w-1/3 sm:px-5 sm:py-3.5 sm:text-xs">
                               {key}
                             </th>
-                            <td className="px-5 py-3.5 text-sm text-neutral-700">
+                            <td className="px-3.5 py-3 align-top text-xs break-words text-neutral-700 sm:px-5 sm:py-3.5 sm:text-sm">
                               {value}
                             </td>
                           </tr>
@@ -305,11 +307,11 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
 
       <section
         id="product-quote"
-        className="scroll-mt-28 border-y border-neutral-200 bg-[#f7f7f8] py-14 lg:py-20"
+        className="scroll-mt-28 border-y border-neutral-200 bg-[#f7f7f8] py-10 sm:py-14 lg:py-20"
       >
-        <div className="w-full px-4 sm:px-6 lg:px-10">
-          <div className="grid items-stretch gap-8 lg:grid-cols-12">
-            <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-800 bg-[#14171a] p-7 text-white shadow-[0_16px_40px_rgba(0,0,0,0.14)] sm:p-9 lg:col-span-5">
+        <div className="w-full site-px">
+          <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12">
+            <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-800 bg-[#14171a] p-5 text-white shadow-[0_16px_40px_rgba(0,0,0,0.14)] sm:p-8 lg:col-span-5 lg:p-9">
               <div>
                 <div className="inline-flex items-center gap-2 border-l-2 border-red-500 pl-3">
                   <span className="text-[11px] font-bold tracking-[0.18em] text-red-400 uppercase">
@@ -317,7 +319,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   </span>
                 </div>
 
-                <h2 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">
+                <h2 className="mt-4 text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl lg:text-3xl">
                   Request Pricing &amp; Samples for {product.name}
                 </h2>
 
@@ -327,7 +329,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   quotation from Pune.
                 </p>
 
-                <div className="mt-7 space-y-3 border-t border-white/10 pt-6">
+                <div className="mt-6 space-y-3 border-t border-white/10 pt-5 sm:mt-7 sm:pt-6">
                   <p className="text-[11px] font-bold tracking-[0.16em] text-neutral-400 uppercase">
                     What Helps Us Quote Faster
                   </p>
@@ -348,12 +350,12 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 </div>
               </div>
 
-              <div className="mt-8 space-y-3 border-t border-white/10 pt-6">
+              <div className="mt-7 space-y-3 border-t border-white/10 pt-5 sm:mt-8 sm:pt-6">
                 <div className="flex items-center gap-3 text-sm">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-red text-white">
                     <Award className="h-4 w-4" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-bold text-white">
                       ISO 9001:2015 Certified Facility
                     </p>
@@ -368,11 +370,11 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                     href={officePhoneHref}
                     className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.06] px-3 py-2 font-semibold text-white transition hover:border-brand-red hover:bg-brand-red"
                   >
-                    <Phone className="h-3.5 w-3.5 text-red-400" />
-                    <span>{officePhone}</span>
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-red-400" />
+                    <span className="tabular-nums">{officePhone}</span>
                   </a>
-                  <span className="inline-flex items-center gap-1.5 text-neutral-400">
-                    <Clock className="h-3.5 w-3.5 text-red-400" />
+                  <span className="inline-flex items-start gap-1.5 text-neutral-400">
+                    <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-400" />
                     <span>{hours}</span>
                   </span>
                 </div>
@@ -387,9 +389,9 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
       </section>
 
       {relatedProducts.length > 0 && (
-        <section className="bg-white py-14 lg:py-20">
-          <div className="w-full px-4 sm:px-6 lg:px-10">
-            <div className="mb-8 flex flex-col justify-between gap-4 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end">
+        <section className="bg-white py-10 sm:py-14 lg:py-20">
+          <div className="w-full site-px">
+            <div className="mb-7 flex flex-col justify-between gap-3 border-b border-neutral-200 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
               <div>
                 <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
                   Continue Exploring
@@ -403,14 +405,14 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 href={`/products?category=${encodeURIComponent(
                   product.category
                 )}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red transition hover:text-brand-red-dark"
+                className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-red transition hover:text-brand-red-dark"
               >
                 View All {product.category}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
               {relatedProducts.map((item) => (
                 <Link
                   key={item.slug}
@@ -434,7 +436,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
                     <h3 className="text-base font-extrabold text-brand-charcoal transition-colors group-hover:text-brand-red">
                       {item.name}
                     </h3>
@@ -464,17 +466,17 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
             role="dialog"
             aria-modal="true"
             aria-label={product.name}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0e1114]/95 p-4 backdrop-blur-md sm:p-6 lg:p-8"
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0e1114]/95 p-3 backdrop-blur-md sm:p-6 lg:p-8"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="flex items-center justify-between gap-4"
+              className="flex items-center justify-between gap-3"
             >
-              <div className="flex items-center gap-3">
-                <span className="rounded-md bg-brand-red px-2.5 py-1 text-xs font-bold tracking-wider text-white uppercase">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <span className="shrink-0 rounded-md bg-brand-red px-2.5 py-1 text-[11px] font-bold tracking-wider text-white uppercase sm:text-xs">
                   {product.category}
                 </span>
-                <span className="text-sm font-bold text-white">
+                <span className="truncate text-xs font-bold text-white sm:text-sm">
                   {product.name}
                 </span>
               </div>
@@ -483,7 +485,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 type="button"
                 onClick={() => setIsLightboxOpen(false)}
                 aria-label="Close image preview"
-                className="flex h-10 w-10 items-center justify-center rounded-md border border-white/20 bg-white/10 text-white transition hover:border-white hover:bg-white hover:text-brand-charcoal"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white/10 text-white transition hover:border-white hover:bg-white hover:text-brand-charcoal"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -500,7 +502,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.24, ease: EASE_SMOOTH }}
-                className="max-h-[78vh] max-w-[92vw] rounded-xl border border-white/15 object-contain shadow-2xl"
+                className="max-h-[76vh] max-w-[94vw] rounded-xl border border-white/15 object-contain shadow-2xl sm:max-h-[78vh] sm:max-w-[90vw]"
               />
             </div>
           </motion.div>

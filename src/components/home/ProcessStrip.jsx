@@ -25,24 +25,24 @@ export default function ProcessStrip() {
   const steps = aboutPageData.workProcess || [];
 
   return (
-    <section className="overflow-x-clip border-b border-neutral-200 bg-white py-16 lg:py-20">
-      <div className="w-full px-4 sm:px-6 lg:px-10">
+    <section className="overflow-x-clip border-b border-neutral-200 bg-white py-12 sm:py-16 lg:py-20">
+      <div className="w-full site-px">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <ScrollReveal direction="left" distance={56} className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.16em] text-brand-red uppercase">
               How We Work
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-brand-charcoal sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-brand-charcoal sm:text-3xl lg:text-4xl">
               From Spec Sheet to On-Time Plant Dispatch
             </h2>
-            <p className="mt-3 text-base text-neutral-600">
+            <p className="mt-3 text-sm text-neutral-600 sm:text-base">
               Every order runs through standardized board engineering, rapid
               sampling, and in-house ECT &amp; burst strength testing.
             </p>
           </ScrollReveal>
 
           <ScrollReveal direction="right" distance={48} delay={0.12}>
-            <div className="inline-flex w-fit items-center gap-3 rounded-xl border border-neutral-200 bg-brand-gray px-4 py-3">
+            <div className="inline-flex w-full items-center gap-3 rounded-xl border border-neutral-200 bg-brand-gray px-4 py-3 sm:w-fit">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-red text-white shadow-xs">
                 <Award className="h-5 w-5" />
               </span>
@@ -58,7 +58,7 @@ export default function ProcessStrip() {
           </ScrollReveal>
         </div>
 
-        <div className="relative mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-7">
+        <div className="relative mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-4 lg:gap-5 xl:gap-7">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-11 right-12 left-12 hidden h-[2px] bg-gradient-to-r from-brand-red/30 via-neutral-200 to-brand-red/30 lg:block"
@@ -80,9 +80,9 @@ export default function ProcessStrip() {
                 delay={motionConfig.delay}
                 className="flex"
               >
-                <div className="group relative flex w-full flex-col rounded-2xl border border-neutral-200/90 bg-brand-gray p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/40 hover:bg-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)] lg:p-7">
+                <div className="group relative flex w-full flex-col rounded-2xl border border-neutral-200/90 bg-brand-gray p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/40 hover:bg-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)] sm:p-6 xl:p-7">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-brand-red shadow-xs ring-1 ring-neutral-200/80 transition-colors duration-300 group-hover:bg-brand-red group-hover:text-white group-hover:ring-brand-red">
+                    <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl bg-white text-brand-red shadow-xs ring-1 ring-neutral-200/80 transition-colors duration-300 group-hover:bg-brand-red group-hover:text-white group-hover:ring-brand-red sm:h-12 sm:w-12">
                       <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-xs font-extrabold tracking-[0.14em] text-neutral-400 uppercase transition-colors group-hover:text-brand-red">
@@ -90,7 +90,7 @@ export default function ProcessStrip() {
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-lg font-bold text-brand-charcoal transition-colors group-hover:text-brand-red">
+                  <h3 className="mt-5 text-base font-bold text-brand-charcoal transition-colors group-hover:text-brand-red sm:text-lg">
                     {item.title}
                   </h3>
 

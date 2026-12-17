@@ -41,12 +41,14 @@ function AnimatedStat({ value, label, startAnimation }) {
   }, [startAnimation, target]);
 
   return (
-    <div className="px-6 py-7 text-center sm:py-8">
-      <p className="text-3xl font-extrabold tabular-nums text-brand-red sm:text-4xl">
+    <div className="bg-white px-4 py-6 text-center sm:px-6 sm:py-8">
+      <p className="text-2xl font-extrabold tabular-nums text-brand-red sm:text-3xl lg:text-4xl">
         {count}
         {suffix}
       </p>
-      <p className="mt-1.5 text-sm font-medium text-neutral-700">{label}</p>
+      <p className="mt-1.5 text-xs font-medium text-neutral-700 sm:text-sm">
+        {label}
+      </p>
     </div>
   );
 }
@@ -89,11 +91,11 @@ export default function StatsStrip() {
   return (
     <section
       ref={sectionRef}
-      className="border-b border-neutral-200/80 bg-white pt-8 pb-6 sm:pt-10 sm:pb-8"
+      className="border-b border-neutral-200/80 bg-white pt-6 pb-6 sm:pt-10 sm:pb-8"
     >
-      <div className="w-full px-4 sm:px-6 lg:px-10">
-        <div className="rounded-xl border border-neutral-200/90 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.06)]">
-          <div className="grid grid-cols-2 divide-y divide-neutral-200 md:grid-cols-4 md:divide-x md:divide-y-0">
+      <div className="w-full site-px">
+        <div className="overflow-hidden rounded-xl border border-neutral-200/90 bg-neutral-200 shadow-[0_10px_30px_rgba(0,0,0,0.06)]">
+          <div className="grid grid-cols-2 gap-px md:grid-cols-4">
             {statsData.map((stat) => (
               <AnimatedStat
                 key={stat.label}

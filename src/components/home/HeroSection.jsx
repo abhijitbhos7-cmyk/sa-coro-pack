@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -38,20 +38,83 @@ const TILES = Array.from({ length: GRID_ROWS * GRID_COLS }, (_, idx) => ({
 
 const HERO_EASE = [0.22, 1, 0.36, 1];
 
-// Tracks whether the initial Preloader splash has already run in this session
 let hasInitialSplashPlayed = false;
+
+function HeroVideoSlide({ video, onEnded, onError }) {
+  const videoRef = useRef(null);
+
+  const attemptPlay = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.defaultMuted = true;
+    el.muted = true;
+    el.playsInline = true;
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {});
+    }
+  };
+
+  useEffect(() => {
+    attemptPlay();
+  }, [video.src]);
+
+  return (
+    <motion.video
+      ref={videoRef}
+      src={video.src}
+      poster={video.poster}
+      autoPlay
+      muted
+      playsInline
+      preload="auto"
+      onCanPlay={attemptPlay}
+      onLoadedData={attemptPlay}
+      onEnded={onEnded}
+      onError={onError}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.9, ease: "easeInOut" }}
+      className="absolute inset-0 h-full w-full object-cover object-center"
+    />
+  );
+}
 
 export default function HeroSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [tilesRevealed, setTilesRevealed] = useState(false);
+  const [tilesUnmounted, setTilesUnmounted] = useState(false);
+  const failedSourcesRef = useRef(new Set());
   const prefersReducedMotion = useReducedMotion();
 
-  // Wait 1.25s on initial load/reload for Preloader logo swipe-up; start immediately on SPA clicks
   const [introDelay] = useState(() => (hasInitialSplashPlayed ? 0.06 : 1.25));
 
   useEffect(() => {
     hasInitialSplashPlayed = true;
   }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setTilesRevealed(true);
+      setTilesUnmounted(true);
+      return;
+    }
+
+    const revealMs = Math.round((introDelay + 1.05) * 1000);
+    const fadeTimer = setTimeout(() => {
+      setTilesRevealed(true);
+    }, revealMs);
+
+    const unmountTimer = setTimeout(() => {
+      setTilesUnmounted(true);
+    }, revealMs + 450);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(unmountTimer);
+    };
+  }, [introDelay, prefersReducedMotion]);
 
   const { scrollY } = useScroll();
   const contentOpacity = useTransform(scrollY, [0, 420], [1, 0.15]);
@@ -59,8 +122,23 @@ export default function HeroSection() {
   const videoScale = useTransform(scrollY, [0, 520], [1, 1.07]);
   const overlayOpacity = useTransform(scrollY, [0, 460], [0, 0.45]);
 
-  const handleVideoEnd = () => {
-    setCurrentIndex((prev) => (prev + 1) % HERO_VIDEOS.length);
+  const advanceToNextVideo = () => {
+    setCurrentIndex((prev) => {
+      for (let offset = 1; offset <= HERO_VIDEOS.length; offset += 1) {
+        const nextIdx = (prev + offset) % HERO_VIDEOS.length;
+        if (!failedSourcesRef.current.has(HERO_VIDEOS[nextIdx].src)) {
+          return nextIdx;
+        }
+      }
+      return prev;
+    });
+  };
+
+  const handleVideoError = (src) => {
+    failedSourcesRef.current.add(src);
+    if (failedSourcesRef.current.size < HERO_VIDEOS.length) {
+      advanceToNextVideo();
+    }
   };
 
   const handleScrollDown = () => {
@@ -74,35 +152,24 @@ export default function HeroSection() {
   const textBaseDelay = prefersReducedMotion ? 0 : introDelay + 0.72;
 
   return (
-    <section className="sticky top-[104px] z-0 flex h-[calc(100svh-104px)] min-h-[520px] w-full items-center overflow-hidden bg-white sm:top-[108px] sm:h-[calc(100svh-108px)]">
-      {/* Live Auto-Playing 3-Video Background Reel */}
+    <section className="sticky top-[104px] z-0 flex min-h-[500px] h-[calc(100svh-104px)] w-full items-center overflow-hidden bg-brand-charcoal sm:top-[108px] sm:h-[calc(100svh-108px)] sm:min-h-[540px]">
       <motion.div
         style={{ scale: videoScale }}
         className="absolute inset-0 h-full w-full bg-brand-charcoal will-change-transform"
       >
         <AnimatePresence initial={false}>
-          <motion.video
+          <HeroVideoSlide
             key={activeVideo.src}
-            src={activeVideo.src}
-            poster={activeVideo.poster}
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            onEnded={handleVideoEnd}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.0, ease: "easeInOut" }}
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            video={activeVideo}
+            onEnded={advanceToNextVideo}
+            onError={() => handleVideoError(activeVideo.src)}
           />
         </AnimatePresence>
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/25" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/82 via-black/55 to-black/30 sm:from-black/80 sm:via-black/50 sm:to-black/25" />
       </motion.div>
 
-      {/* 30-Tile Diagonal Rotate-Scale Grid Reveal (plays after Preloader swipe-up) */}
-      {!prefersReducedMotion && (
+      {!prefersReducedMotion && !tilesUnmounted && (
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 1 }}
@@ -111,7 +178,6 @@ export default function HeroSection() {
           className="pointer-events-none absolute inset-0 z-[5] grid grid-cols-6 grid-rows-5 bg-white"
         >
           {TILES.map(({ row, col }) => {
-            const isLastTile = row === GRID_ROWS - 1 && col === GRID_COLS - 1;
             const tileDelay = introDelay + (row + col) * 0.048;
 
             return (
@@ -123,11 +189,6 @@ export default function HeroSection() {
                   duration: 0.54,
                   delay: tileDelay,
                   ease: HERO_EASE,
-                }}
-                onAnimationComplete={() => {
-                  if (isLastTile) {
-                    setTilesRevealed(true);
-                  }
                 }}
                 className="relative h-full w-full overflow-hidden will-change-transform"
               >
@@ -154,16 +215,14 @@ export default function HeroSection() {
         </motion.div>
       )}
 
-      {/* Scroll Curtain Darkening Overlay */}
       <motion.div
         style={{ opacity: overlayOpacity }}
         className="pointer-events-none absolute inset-0 z-[6] bg-black"
       />
 
-      {/* Hero Typography & CTAs (Reveals right as the tile wave locks in) */}
       <motion.div
         style={{ opacity: contentOpacity, y: contentY }}
-        className="relative z-10 w-full px-4 sm:px-6 lg:px-10"
+        className="site-px relative z-10 w-full pt-8 pb-24 sm:py-16"
       >
         <div className="max-w-2xl">
           <div className="overflow-hidden">
@@ -175,10 +234,10 @@ export default function HeroSection() {
                 delay: textBaseDelay,
                 ease: HERO_EASE,
               }}
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 backdrop-blur-xs"
+              className="mb-3.5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3 py-1.5 backdrop-blur-xs sm:mb-4 sm:px-3.5"
             >
-              <span className="h-2 w-2 rounded-full bg-brand-red" />
-              <span className="text-[11px] font-bold tracking-[0.18em] text-neutral-100 uppercase">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-brand-red" />
+              <span className="text-[10px] font-bold tracking-[0.14em] text-neutral-100 uppercase sm:text-[11px] sm:tracking-[0.18em]">
                 ISO 9001:2015 Certified Manufacturing
               </span>
             </motion.div>
@@ -193,7 +252,7 @@ export default function HeroSection() {
                 delay: textBaseDelay + 0.12,
                 ease: HERO_EASE,
               }}
-              className="text-[34px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[46px] lg:text-[56px]"
+              className="text-[30px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[44px] md:text-[50px] lg:text-[56px]"
             >
               Premium Box and Tape Packaging for Every Industry
             </motion.h1>
@@ -208,7 +267,7 @@ export default function HeroSection() {
                 delay: textBaseDelay + 0.24,
                 ease: HERO_EASE,
               }}
-              className="mt-5 max-w-lg text-[16px] font-normal leading-[1.65] text-neutral-200 sm:text-[18px]"
+              className="mt-4 max-w-lg text-[15px] font-normal leading-[1.65] text-neutral-200 sm:mt-5 sm:text-[18px]"
             >
               Custom corrugated solutions manufactured to the highest standards.
             </motion.p>
@@ -222,18 +281,18 @@ export default function HeroSection() {
               delay: textBaseDelay + 0.36,
               ease: HERO_EASE,
             }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
           >
             <Link
               href="/products"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-red px-6 py-3 text-[14px] font-semibold tracking-[0.01em] text-white shadow-md transition hover:bg-brand-red-dark"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand-red px-6 py-3 text-[14px] font-semibold tracking-[0.01em] text-white shadow-md transition hover:bg-brand-red-dark sm:w-auto"
             >
               Explore Our Products
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-md border border-white/45 bg-white/10 px-6 py-3 text-[14px] font-semibold tracking-[0.01em] text-white backdrop-blur-xs transition hover:border-white hover:bg-white hover:text-brand-charcoal"
+              className="inline-flex w-full items-center justify-center rounded-md border border-white/45 bg-white/10 px-6 py-3 text-[14px] font-semibold tracking-[0.01em] text-white backdrop-blur-xs transition hover:border-white hover:bg-white hover:text-brand-charcoal sm:w-auto"
             >
               Request a Quote
             </Link>
@@ -241,13 +300,12 @@ export default function HeroSection() {
         </div>
       </motion.div>
 
-      {/* Scroll Down Cue */}
       <motion.button
         type="button"
         onClick={handleScrollDown}
         style={{ opacity: contentOpacity }}
         aria-label="Scroll to content"
-        className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 text-white/75 transition hover:text-white"
+        className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 text-white/75 transition hover:text-white sm:bottom-6"
       >
         <span className="text-[10px] font-semibold tracking-[0.26em] uppercase">
           Scroll
@@ -255,8 +313,7 @@ export default function HeroSection() {
         <ChevronDown className="h-4 w-4 animate-bounce" />
       </motion.button>
 
-      {/* Video Reel Indicator Dots */}
-      <div className="absolute right-4 bottom-7 z-20 flex items-center gap-2 sm:right-6 lg:right-10">
+      <div className="absolute bottom-7 left-5 z-20 flex items-center gap-2 sm:right-24 sm:left-auto lg:right-28">
         {HERO_VIDEOS.map((video, idx) => (
           <button
             key={video.src}

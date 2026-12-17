@@ -7,6 +7,13 @@ import WhatsAppButton from "@/components/common/WhatsAppButton";
 
 const inter = Inter({ subsets: ["latin"] });
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#181c20",
+};
+
 export const metadata = {
   title: {
     default:
@@ -62,7 +69,7 @@ export default function RootLayout({ children }) {
       >
         <Preloader />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="w-full flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
       </body>

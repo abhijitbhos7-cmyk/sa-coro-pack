@@ -8,7 +8,6 @@ import {
   useTransform,
 } from "motion/react";
 import {
-  Award,
   Check,
   Clock,
   Copy,
@@ -130,56 +129,33 @@ export default function ContactClient() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#14171a]/95 via-[#14171a]/80 to-[#14171a]/50" />
 
         <div className="relative z-10 flex flex-1 items-center py-14 sm:py-16">
-          <div className="w-full px-4 sm:px-6 lg:px-10">
-            <div className="grid items-end gap-8 lg:grid-cols-12">
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: EASE_SMOOTH }}
-                className="lg:col-span-8"
-              >
-                <div className="inline-flex items-center gap-2.5 border-l-2 border-red-500 pl-3">
-                  <span className="text-xs font-bold tracking-[0.2em] text-neutral-300 uppercase">
-                    Contact · Plant-Direct B2B Desk
-                  </span>
-                </div>
+          <div className="w-full site-px">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: EASE_SMOOTH }}
+              className="max-w-3xl"
+            >
+              <div className="inline-flex items-center gap-2.5 border-l-2 border-red-500 pl-3">
+                <span className="text-xs font-bold tracking-[0.2em] text-neutral-300 uppercase">
+                  Contact · Plant-Direct B2B Desk
+                </span>
+              </div>
 
-                <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
-                  Get In Touch
-                </h1>
+              <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+                Get In Touch
+              </h1>
 
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
-                  We&apos;d love to hear from you. Send us your requirements and
-                  our team will respond as soon as possible.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.1, ease: EASE_SMOOTH }}
-                className="lg:col-span-4 lg:flex lg:justify-end"
-              >
-                <div className="inline-flex items-center gap-3.5 rounded-lg border border-white/15 bg-black/45 px-5 py-4 backdrop-blur-sm">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-red text-white">
-                    <Award className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold tracking-[0.14em] text-white uppercase">
-                      Fast Sampling &amp; Bulk Quotes
-                    </p>
-                    <p className="mt-0.5 text-xs text-neutral-400">
-                      ISO 9001:2015 Pune Plant · Direct Dispatch
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
+                We&apos;d love to hear from you. Send us your requirements and
+                our team will respond as soon as possible.
+              </p>
+            </motion.div>
           </div>
         </div>
 
         <div className="relative z-10 border-t border-white/10 bg-[#14171a]/95">
-          <div className="w-full px-4 sm:px-6 lg:px-10">
+          <div className="w-full site-px">
             <div className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
               {quickChannels.map((item) => {
                 const Icon = item.icon;
@@ -209,7 +185,7 @@ export default function ContactClient() {
       </section>
 
       <section className="bg-[#f7f7f8] py-14 lg:py-20">
-        <div className="w-full px-4 sm:px-6 lg:px-10">
+        <div className="w-full site-px">
           <div className="grid items-stretch gap-8 lg:grid-cols-12">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -392,7 +368,7 @@ export default function ContactClient() {
         id="plant-location"
         className="scroll-mt-28 border-t border-neutral-200 bg-white py-14 lg:py-20"
       >
-        <div className="w-full px-4 sm:px-6 lg:px-10">
+        <div className="w-full site-px">
           <div className="grid items-stretch gap-8 lg:grid-cols-12">
             <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-[#f8f8f9] p-7 sm:p-9 lg:col-span-5">
               <div>

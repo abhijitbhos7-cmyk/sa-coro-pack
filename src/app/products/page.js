@@ -12,14 +12,11 @@ import {
 } from "motion/react";
 import {
   ArrowRight,
-  Award,
   Layers,
   LayoutGrid,
   List,
-  Package,
   Phone,
   Search,
-  ShieldCheck,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -111,34 +108,6 @@ function ProductsCatalogContent() {
     return counts;
   }, []);
 
-  const productLineCount = useMemo(
-    () => productCategories.filter((cat) => cat !== "All").length,
-    []
-  );
-
-  const heroSpecs = [
-    {
-      icon: Package,
-      value: String(productsData.length).padStart(2, "0"),
-      label: "Packaging SKUs",
-    },
-    {
-      icon: Layers,
-      value: String(productLineCount).padStart(2, "0"),
-      label: "Core Product Lines",
-    },
-    {
-      icon: ShieldCheck,
-      value: "3–7 Ply",
-      label: "Board Strength Grades",
-    },
-    {
-      icon: Award,
-      value: "ISO 9001",
-      label: "ECT & Burst QA Verified",
-    },
-  ];
-
   const handleCategoryChange = (nextCategory) => {
     setSelectedCategory(nextCategory);
 
@@ -177,7 +146,7 @@ function ProductsCatalogContent() {
     <div className="bg-white">
       <section
         ref={heroRef}
-        className="relative flex min-h-[390px] flex-col justify-between overflow-hidden bg-[#14171a] text-white sm:min-h-[440px]"
+        className="relative flex min-h-[260px] flex-col justify-center overflow-hidden bg-[#14171a] text-white sm:min-h-[300px]"
       >
         <motion.img
           src="/images/products/universal-box.jpg"
@@ -192,79 +161,28 @@ function ProductsCatalogContent() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#14171a]/95 via-[#14171a]/78 to-[#14171a]/48" />
 
         <div className="relative z-10 flex flex-1 items-center py-14 sm:py-16">
-          <div className="w-full px-4 sm:px-6 lg:px-10">
-            <div className="grid items-end gap-8 lg:grid-cols-12">
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: EASE_SMOOTH }}
-                className="lg:col-span-8"
-              >
-                <div className="inline-flex items-center gap-2.5 border-l-2 border-red-500 pl-3">
-                  <span className="text-xs font-bold tracking-[0.2em] text-neutral-300 uppercase">
-                    Product Catalog · Engineered Since 2005
-                  </span>
-                </div>
+          <div className="w-full site-px">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: EASE_SMOOTH }}
+              className="max-w-3xl"
+            >
+              <div className="inline-flex items-center gap-2.5 border-l-2 border-red-500 pl-3">
+                <span className="text-xs font-bold tracking-[0.2em] text-neutral-300 uppercase">
+                  Product Catalog · Engineered Since 2005
+                </span>
+              </div>
 
-                <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
-                  Our Products
-                </h1>
+              <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+                Our Products
+              </h1>
 
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
-                  Corrugated boxes, industrial tapes and protective rolls
-                  engineered for reliable packaging.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.1, ease: EASE_SMOOTH }}
-                className="lg:col-span-4 lg:flex lg:justify-end"
-              >
-                <div className="inline-flex items-center gap-3.5 rounded-lg border border-white/15 bg-black/45 px-5 py-4 backdrop-blur-sm">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-red text-white">
-                    <Award className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold tracking-[0.14em] text-white uppercase">
-                      Custom Sizes &amp; Ply Grades
-                    </p>
-                    <p className="mt-0.5 text-xs text-neutral-400">
-                      3-Ply, 5-Ply, 7-Ply · Fast Sampling
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-10 border-t border-white/10 bg-[#14171a]/95">
-          <div className="w-full px-4 sm:px-6 lg:px-10">
-            <div className="grid grid-cols-2 divide-y divide-white/10 md:grid-cols-4 md:divide-x md:divide-y-0">
-              {heroSpecs.map((spec) => {
-                const Icon = spec.icon;
-                return (
-                  <div
-                    key={spec.label}
-                    className="flex items-center gap-3.5 px-5 py-4.5 sm:px-7 sm:py-5"
-                  >
-                    <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-red-400 sm:flex">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className="text-xl font-extrabold tracking-tight tabular-nums text-white sm:text-2xl">
-                        {spec.value}
-                      </p>
-                      <p className="mt-0.5 text-xs font-medium text-neutral-400">
-                        {spec.label}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
+                Corrugated boxes, industrial tapes and protective rolls
+                engineered for reliable packaging.
+              </p>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -274,7 +192,7 @@ function ProductsCatalogContent() {
           style={{ top: `${stickyTop}px` }}
           className="border-b border-neutral-200 bg-white/95 backdrop-blur-md lg:sticky lg:z-30"
         >
-          <div className="w-full px-4 py-3.5 sm:px-6 lg:px-10">
+          <div className="w-full site-px py-3.5">
             <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
               <div
                 role="tablist"
@@ -385,7 +303,7 @@ function ProductsCatalogContent() {
         </div>
 
         <section className="bg-[#f7f7f8] py-12 lg:py-16">
-          <div className="w-full px-4 sm:px-6 lg:px-10">
+          <div className="w-full site-px">
             <div className="mb-8 flex flex-col justify-between gap-3 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-bold tracking-[0.18em] text-brand-red uppercase">
@@ -609,7 +527,7 @@ function ProductsCatalogContent() {
       </div>
 
       <section className="border-t border-neutral-200 bg-white py-14 lg:py-16">
-        <div className="w-full px-4 sm:px-6 lg:px-10">
+        <div className="w-full site-px">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
